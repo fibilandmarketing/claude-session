@@ -1,0 +1,38 @@
+old_url_404,redirect_to,confidence
+/product/aspiaker-4-kelideh-ba-aspiaker-plaestiki/,/product/بلوتوث-4-کلیده-با-اسپیکر-پلاستیکی/,high
+/product/4-button-bluetooth-with-plastic-speaker/,/product/بلوتوث-4-کلیده-با-اسپیکر-پلاستیکی/,high
+/product/6-key-bluetooth-speaker/,/product/smart-mirror-6key-bluetooth-speaker/,high
+/product/kelid-dotach-220-volti/,/product/dual-channel-switch-220v-internal-adapter/,medium
+/product/kelid-do-tach-ba-namayeshgar-dama-va-sa/,/product/کلید-نمایشگر-ال-سی-دی-دما-وساعت-12-ولت/,medium
+/product/single-touch-switch-time-temp/,/product/klid-touch-smart-mirror-led-display/,low-check
+/product/one-touch-switch-with-adapter/,/product/کلید-تک-تاچ-با-آداپتور-داخلی-24-وات/,medium
+/product/24-watt-dual-mode-power-supply/,/product/12v-mirror-power-supply/,medium
+/product/36-watt-dual-mode-power-supply/,/product/آداپتور-12-ولت-36-وات/,medium
+/product/reliable-and-efficient-heating-for-any-space/,/product/anti-fog-mirror-heater-pads/,medium
+/product/1c24w-dual-touch-sense-body-switch/,/product/lb-two-channel-mirror-touch-switch/,low-check
+/product/3c24-w-dual-touch-sense-body-switch/,/product/lb-two-channel-mirror-touch-switch/,low-check
+/product/led-icyblue-density-120/,/product-category/touch-mirrors/mirror-wood-led-string/,low-check
+/product/cap-680nf-400v/,/product-category/electronic-parts/capacitor/,medium
+/product/https-nasirtek-com-moqavemat-smd-390k-1206/,/product-category/electronic-parts/resistance/,medium
+/product/https-nasirtek-com-moqavemat-smd-100r-0603/,/product-category/electronic-parts/resistance/,medium
+/product/https-nasirtek-com-ic-lqfp-a4988et/,/product-category/electronic-parts/integrated-circuits/,medium
+/product/https-nasirtek-com-ic-ssop28-sc92-f8363-t50p/,/product-category/electronic-parts/integrated-circuits/,medium
+/product-category/electronic-parts/active-components/transistors/,/product-category/electronic-parts/,medium
+/product-category/electronic-parts/active-components/regulators/,/product-category/electronic-parts/,medium
+/product-category/electronic-parts/sensors-modules/,/product-category/electronic-parts/,medium
+/product-category/electronic-parts/sensors-modules/temperature-motion-light-gas-sound-sensors/,/product-category/electronic-parts/,medium
+/product-category/electronic-parts/display-devices/touch-screens/,/product-category/electronic-parts/,medium
+/product-category/electronic-parts/power-supply/adapter-and-battery/,/product-category/touch-mirrors/adapters/ (check final URL),low-check
+/product-category/touch-mirrors/mirror-wood-sensor/motion-sensor/,/product-category/touch-mirrors/ (check final URL of mirror-sensor),low-check
+/product-category/mechanic-parts/,/shop/,low-check
+/blog/author/,/blog/,high
+/blog/author/misfazaelifar/,/blog/,high
+/product/تست/,410 Gone (test product; delete),high
+/locations.kml,restore file if a local-SEO plugin needs it; otherwise remove from sitemap,check
+/wp-json/monitor-man/v1/visit,ignore (plugin endpoint; already Disallow),info
+/*,find the page that prints robots patterns as links (llms.txt or plugin) and remove,check
+/wp-content/*,same source as /* — do not redirect,check
+/wp-content/uploads/*,same source as /* — do not redirect,check
+/wp-content/plugins/*,same source as /* — do not redirect,check
+/wp-content/themes/woodmart/*,same source as /* — do not redirect,check
+/wp-*.php,same source as /* — do not redirect,check
