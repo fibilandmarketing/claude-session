@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>استراتژی سئو نورون — ۹۰ روز</title>
+<style>
+@font-face{font-family:V;src:url(fonts/Vazirmatn-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:V;src:url(fonts/Vazirmatn-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:V;src:url(fonts/Vazirmatn-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:V;src:url(fonts/Vazirmatn-Black.woff2) format('woff2');font-weight:900}
+:root{
+  --ink:#1c2333; --ink2:#4a5468; --muted:#7a8396; --line:#e3e6ee; --soft:#f5f6fa;
+  --brand:#e8590c; --brand-soft:#fff1e8; --navy:#1f2a44; --navy-soft:#eef1f8;
+  --good:#1e7a46; --good-soft:#e7f5ec; --warn:#a15c00; --warn-soft:#fff5e0;
+  --bad:#b42318; --bad-soft:#fdecea; --info:#1d4ed8; --info-soft:#e8efff;
+}
+@page{size:A4;margin:16mm 14mm 18mm 14mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:V,sans-serif;color:var(--ink);font-size:9.9pt;line-height:1.78;text-align:justify}
+h1,h2,h3,h4{font-weight:900;line-height:1.45;margin:0;text-align:right}
+h1.sec{font-size:21pt;color:var(--navy);margin:0 0 4mm;padding-bottom:2.5mm;border-bottom:3px solid var(--brand)}
+h1.sec .num{color:var(--brand);margin-left:6px}
+h2{font-size:14pt;color:var(--navy);margin:7mm 0 2.5mm}
+h3{font-size:11.5pt;color:var(--ink);margin:5mm 0 2mm}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-right:5.5mm}
+li{margin-bottom:1.2mm}
+b,strong{font-weight:700}
+.page{page-break-before:always}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+.lead{font-size:11.4pt;color:var(--ink2)}
+.small{font-size:8.8pt;color:var(--muted)}
+.ltr{direction:ltr;unicode-bidi:embed;font-family:V,monospace;font-size:8.6pt}
+code,.url{direction:ltr;unicode-bidi:isolate;font-size:8.4pt;background:var(--soft);padding:0 4px;border-radius:4px;color:#2b3550;white-space:nowrap}
+/* cover */
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between;padding:6mm 2mm}
+.cover .top{font-size:10pt;color:var(--muted);letter-spacing:.2px}
+.cover .brandbar{width:28mm;height:3mm;background:var(--brand);border-radius:2px;margin:0 0 7mm}
+.cover h1{font-size:33pt;color:var(--navy);line-height:1.35}
+.cover h1 em{font-style:normal;color:var(--brand)}
+.cover .sub{font-size:14pt;color:var(--ink2);margin-top:5mm;line-height:1.7}
+.cover .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.cover .meta div{border-top:2px solid var(--line);padding-top:3mm;font-size:9.5pt;color:var(--ink2)}
+.cover .meta b{display:block;font-size:11pt;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0}
+.kpi{background:var(--soft);border-radius:8px;padding:3.2mm 3.5mm;border:1px solid var(--line)}
+.kpi .v{font-size:19pt;font-weight:900;color:var(--navy);line-height:1.2}
+.kpi .l{font-size:8.6pt;color:var(--ink2);line-height:1.5;margin-top:1mm}
+.kpi.bad .v{color:var(--bad)} .kpi.good .v{color:var(--good)} .kpi.br .v{color:var(--brand)}
+/* callouts */
+.call{border-radius:8px;padding:3.5mm 4.5mm;margin:3mm 0 4mm;border-right:4px solid}
+.call h4{font-size:10.8pt;margin-bottom:1.2mm}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.call.bad{background:var(--bad-soft);border-color:var(--bad)} .call.bad h4{color:var(--bad)}
+.call.good{background:var(--good-soft);border-color:var(--good)} .call.good h4{color:var(--good)}
+.call.warn{background:var(--warn-soft);border-color:#d98200} .call.warn h4{color:var(--warn)}
+.call.info{background:var(--info-soft);border-color:var(--info)} .call.info h4{color:var(--info)}
+.call.brand{background:var(--brand-soft);border-color:var(--brand)} .call.brand h4{color:var(--brand)}
+/* tables */
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.9pt;line-height:1.6}
+th{background:var(--navy);color:#fff;font-weight:700;padding:2mm 2.2mm;text-align:right;vertical-align:bottom}
+td{padding:1.7mm 2.2mm;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}
+tr:nth-child(even) td{background:#fafbfd}
+td.n,th.n{text-align:center;white-space:nowrap}
+tr{page-break-inside:avoid;break-inside:avoid}
+thead{display:table-header-group}
+.tag{display:inline-block;font-size:8pt;font-weight:700;padding:.2mm 2.2mm;border-radius:20px;white-space:nowrap;line-height:1.7}
+.t-keep{background:var(--good-soft);color:var(--good)}
+.t-upd{background:var(--info-soft);color:var(--info)}
+.t-merge{background:var(--warn-soft);color:var(--warn)}
+.t-drop{background:var(--bad-soft);color:var(--bad)}
+.t-new{background:var(--brand-soft);color:var(--brand)}
+.t-move{background:#f1ecfb;color:#5b3fa8}
+/* bars */
+.bars{margin:2mm 0 4mm}
+.bar{display:grid;grid-template-columns:40mm 1fr 18mm;align-items:center;gap:2.5mm;margin:1.3mm 0;font-size:8.8pt}
+.bar .lab{text-align:right;color:var(--ink2);line-height:1.35}
+.bar .track{height:4.2mm;background:var(--soft);border-radius:3px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;right:0;top:0;bottom:0;background:var(--navy);border-radius:3px 4px 4px 3px}
+.bar .fill.o{background:var(--brand)}
+.bar .fill.g{background:#9aa3b5}
+.bar .val{font-weight:700;color:var(--ink);text-align:left;direction:ltr;font-size:8.6pt}
+.chart-title{font-weight:700;font-size:9.8pt;color:var(--ink);margin-top:3mm}
+.chart-note{font-size:8.2pt;color:var(--muted);margin-top:-1mm;margin-bottom:3mm}
+/* grid */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.card{border:1px solid var(--line);border-radius:8px;padding:3.5mm 4mm;background:#fff}
+.card h4{font-size:10.5pt;color:var(--navy);margin-bottom:1.5mm}
+.card ul{margin-bottom:0}
+/* week */
+.week{border:1px solid var(--line);border-radius:10px;margin:0 0 4.5mm;overflow:hidden;page-break-inside:avoid;break-inside:avoid}
+.week .wh{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:2.2mm 4mm}
+.week .wh b{font-size:11.5pt;font-weight:900}
+.week .wh span{font-size:9pt;opacity:.85}
+.week .wb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.week .col{text-align:right;padding:2.4mm 3.2mm;font-size:8.5pt;line-height:1.6;border-left:1px solid var(--line)}
+.week .col:last-child{border-left:none}
+.week .col h5{margin:0 0 1.2mm;font-size:9pt;font-weight:900;color:var(--brand)}
+.week .col ul{padding-right:4mm;margin:0}
+.week .done{background:var(--good-soft);padding:2mm 4mm;font-size:8.8pt;color:#14532d;border-top:1px solid var(--line)}
+.month{background:var(--brand);color:#fff;border-radius:8px;padding:3mm 5mm;margin:2mm 0 4mm}
+.month b{font-size:13pt;font-weight:900}
+.month span{display:block;font-size:9.4pt;opacity:.95}
+.toc{columns:2;column-gap:8mm;font-size:10.5pt}
+.toc div{break-inside:avoid;padding:1.6mm 0;border-bottom:1px dashed var(--line)}
+.toc b{color:var(--brand);margin-left:2mm}
+.flow{display:flex;gap:2mm;align-items:stretch;margin:3mm 0}
+.flow div{flex:1;background:var(--navy-soft);border-radius:8px;padding:3mm;font-size:8.8pt;line-height:1.6;text-align:center}
+.flow div b{display:block;color:var(--navy);font-size:10pt}
+.arrow{flex:0 0 auto!important;background:none!important;color:var(--brand);font-weight:900;font-size:14pt;align-self:center;padding:0!important}
+.sitemap{font-size:9pt;line-height:1.75;background:var(--soft);border-radius:8px;padding:3.5mm 5mm;border:1px solid var(--line)}
+.sitemap .lv1{font-weight:900;color:var(--navy)}
+.sitemap .lv2{padding-right:6mm}
+.sitemap .lv3{padding-right:12mm;color:var(--ink2)}
+.foot-src{font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm;margin-top:4mm}
+.week code{white-space:normal;font-size:7.8pt}
+td{text-align:right}
+.card,.call li{text-align:right}
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<section class="cover">
+  <div class="top">noroncar.ir · سند استراتژی سئو و محتوا · آذر ۱۴۰۵</div>
+  <div>
+    <div class="brandbar"></div>
+    <h1>۹۰ روز تا صفحهٔ اول<br><em>«ردیاب خودرو»</em> و <em>«دزدگیر خودرو»</em></h1>
+    <div class="sub">چرا چهار ماه تولید محتوا ترافیک نیاورد،<br>رقبا دقیقاً چه کاری می‌کنند،<br>و برنامهٔ هفته‌به‌هفتهٔ محتوا، ساختار سایت و رپورتاژ برای نورون</div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div class="kpi bad"><div class="v">۹۸٫۵٪</div><div class="l">سهم جست‌وجوی برند از کلیک‌های قابل مشاهده</div></div>
+      <div class="kpi bad"><div class="v">۲۸</div><div class="l">جایگاه فعلی «ردیاب خودرو»</div></div>
+      <div class="kpi bad"><div class="v">۵۵</div><div class="l">جایگاه فعلی «دزدگیر ماشین»</div></div>
+      <div class="kpi br"><div class="v">۶۶</div><div class="l">کلیک ۱۴ مقالهٔ تقویم مهر تا آذر، در کل ۳ ماه</div></div>
+    </div>
+    <div class="meta">
+      <div><b>بازهٔ اجرا</b>۹ آذر تا ۸ اسفند ۱۴۰۵ (۱۲ هفته)</div>
+      <div><b>ظرفیت برنامه</b>۸ محتوا و ۴ رپورتاژ در ماه</div>
+      <div><b>منابع داده</b>سرچ کنسول (۳ و ۱۶ ماه)، ممیزی رقبا و میزفا، فایل‌های رپورتاژ، صفحهٔ S350</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TOC + SUMMARY ========== -->
+<section class="page">
+  <h1 class="sec">فهرست</h1>
+  <div class="toc">
+    <div><b>۱</b>خلاصه برای تصمیم‌گیری</div>
+    <div><b>۲</b>تشخیص: چرا محتواها ترافیک نیاوردند</div>
+    <div><b>۳</b>رقبا روی «ردیاب خودرو» چه می‌کنند</div>
+    <div><b>۴</b>استراتژی: یک کلمه، یک صفحه</div>
+    <div><b>۵</b>نقشهٔ صفحات پول‌ساز: صفحهٔ اصلی، لندینگ دزدگیر و صفحهٔ قیمت</div>
+    <div><b>۶</b>بررسی صفحهٔ محصول S350</div>
+    <div><b>۷</b>نقد تقویم محتوایی مهر تا دی</div>
+    <div><b>۸</b>بررسی ۴ رپورتاژ آماده و استراتژی رپورتاژ</div>
+    <div><b>۹</b>برنامهٔ هفته‌به‌هفته (۱۲ هفته)</div>
+    <div><b>۱۰</b>شاخص‌ها، اهداف و روش اندازه‌گیری</div>
+    <div><b>۱۱</b>قالب بریف محتوا و چک‌لیست انتشار</div>
+  </div>
+
+  <h1 class="sec" style="margin-top:9mm"><span class="num">۱</span>خلاصه برای تصمیم‌گیری</h1>
+  <p class="lead">سایت نورون فروش دارد، ولی تقریباً همهٔ ورودی گوگلش از کسانی است که <b>از قبل نورون را می‌شناسند</b>. کسی که «ردیاب خودرو» یا «دزدگیر ماشین» جست‌وجو می‌کند نورون را در صفحه‌های اول نمی‌بیند. مشکل کمبود مقاله نیست. <b>محتوا روی صفحهٔ اشتباه و با نیت اشتباه تولید شده</b> و چند نشتی فنی هم اعتبار سایت را هدر می‌دهد.</p>
+
+  <div class="call bad avoid">
+    <h4>۵ اشتباه اصلی تا امروز</h4>
+    <ol>
+      <li><b>کلمهٔ خرید به مقالهٔ وبلاگ داده شده است.</b> در تقویم، کلمهٔ «ردیاب خودرو» به مقالهٔ <code>/blog/car-gps-tracker-guide/</code> سپرده شده. اما نتایج گوگل برای این کلمه فروشگاهی است: دیجی‌کالا، ترب، صفحهٔ اصلی پیام جی‌پی‌اس و دستهٔ محصول آرا ردیاب. مقاله در این نتایج جایی ندارد.</li>
+      <li><b>رقابت داخلی (Cannibalization).</b> بیش از ۱۰ صفحه برای «بهترین ردیاب / خرید ردیاب» و ۳ صفحه برای «ردیاب دزدگیردار» نوشته شده. یکی از آن‌ها (<code>best-car-tracker-buying-guide</code>) در ۳ ماه <b>حتی یک نمایش</b> نگرفته است.</li>
+      <li><b>«دزدگیر خودرو» هیچ صفحهٔ هدفی ندارد.</b> نه دسته، نه لندینگ. جایگاه «دزدگیر ماشین» ۵۵ و «خرید دزدگیر خودرو» ۹۲ است.</li>
+      <li><b>نشتی فنی.</b> ۶۷ صفحهٔ ۴۰۴ ریدایرکت نشده‌اند. همین URLها در ۱۶ ماه ۹٬۱۴۳ کلیک داشته‌اند و فقط URLهای قدیمی S350 و S600 ۲٬۸۲۷ کلیک. صفحات مهم noindex شده‌اند و ریچ‌ریزالت محصول از دست رفته است.</li>
+      <li><b>اعتبار لینک بسیار کم و رپورتاژهای هدف‌نگرفته.</b> DR نورون ۱۲ است، در برابر ۳۴ و ۳۶ رقبای اصلی، و فقط ۹٪ لینک‌هایش فالو است. از ۴ رپورتاژ آماده، ۳ تا دربارهٔ ناوگان و کامیون است، با حجم جست‌وجوی کم. هیچ‌کدام صفحهٔ اصلی را با انکر «ردیاب خودرو» هدف نگرفته است.</li>
+    </ol>
+  </div>
+
+  <div class="call good avoid">
+    <h4>تصمیم‌های استراتژیک این سند</h4>
+    <ul>
+      <li><b>«ردیاب خودرو»</b> و هم‌خانواده‌هایش (ردیاب ماشین، جی پی اس خودرو، خرید ردیاب خودرو) فقط به <b>صفحهٔ اصلی</b> می‌روند.</li>
+      <li><b>«دزدگیر خودرو»</b> و «دزدگیر ماشین» به یک <b>لندینگ/دستهٔ جدید</b> می‌روند: <code>/product-category/car-alarm/</code>.</li>
+      <li><b>«قیمت ردیاب خودرو»</b> به صفحهٔ فروشگاه می‌رود که به <b>صفحهٔ قیمت تاریخ‌دار</b> تبدیل می‌شود.</li>
+      <li>وبلاگ دیگر برای کلمات خرید نوشته نمی‌شود. هر مقاله یک کلمهٔ اطلاعاتی می‌گیرد و با انکر مشخص به یکی از این سه صفحه <b>لینک می‌دهد</b>.</li>
+      <li>ماه اول روی بازیابی فنی، صفحات پول‌ساز و صفحات «نزدیک به صفحهٔ اول» (جایگاه ۵ تا ۱۵) متمرکز است. این سریع‌ترین راه «تکان خوردن» نمودار است.</li>
+    </ul>
+  </div>
+  <p class="small">یادداشت صداقت: کلمه‌ای مثل «ردیاب خودرو» (حدود ۳٬۸۴۰ جست‌وجو در ماه، سختی ۳۷، رقبا با DR بالای ۳۰) معمولاً ۳ تا ۶ ماه کار پیوسته می‌خواهد تا به ۱۰ نتیجهٔ اول برسد. «تکان» ماه اول از بازیابی ریدایرکت‌ها، بهبود CTR و ارتقای صفحاتی می‌آید که الان در جایگاه ۵ تا ۱۵ هستند. اهداف بخش ۱۰ بر همین اساس تعیین شده‌اند.</p>
+</section>
+
+<!-- ========== DIAGNOSIS ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۲</span>تشخیص: چرا محتواها ترافیک نیاوردند</h1>
+
+  <h2>۲-۱. وابستگی کامل به برند</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">۱۱٬۳۸۰</div><div class="l">کلیک کل در ۳ ماه اخیر</div></div>
+    <div class="kpi"><div class="v">۶٬۲۳۱</div><div class="l">کلیک کوئری‌های برندی قابل مشاهده</div></div>
+    <div class="kpi bad"><div class="v">۹۵</div><div class="l">کلیک کوئری‌های غیربرندی قابل مشاهده (۳ ماه)</div></div>
+    <div class="kpi"><div class="v">۸۰۳</div><div class="l">کلیک کل وبلاگ (۳ ماه). ۱۸۶ کلیک فقط از یک مقاله.</div></div>
+  </div>
+  <div class="chart-title">جایگاه میانگین نورون در کلمات پول‌ساز (۳ ماه اخیر، سرچ کنسول). هرچه میله بلندتر، جایگاه بدتر.</div>
+  <div class="bars">
+    <div class="bar"><div class="lab">خرید دزدگیر خودرو</div><div class="track"><div class="fill o" style="width:92%"></div></div><div class="val">92.3</div></div>
+    <div class="bar"><div class="lab">خرید ردیاب خودرو</div><div class="track"><div class="fill o" style="width:74.5%"></div></div><div class="val">74.5</div></div>
+    <div class="bar"><div class="lab">دزدگیر ماشین</div><div class="track"><div class="fill o" style="width:54.8%"></div></div><div class="val">54.8</div></div>
+    <div class="bar"><div class="lab">ردیاب ماشین</div><div class="track"><div class="fill o" style="width:54.5%"></div></div><div class="val">54.5</div></div>
+    <div class="bar"><div class="lab">ردیاب موتورسیکلت</div><div class="track"><div class="fill o" style="width:50.1%"></div></div><div class="val">50.1</div></div>
+    <div class="bar"><div class="lab">دزدگیر تصویری</div><div class="track"><div class="fill o" style="width:40.8%"></div></div><div class="val">40.8</div></div>
+    <div class="bar"><div class="lab">بهترین ردیاب خودرو</div><div class="track"><div class="fill o" style="width:32%"></div></div><div class="val">32.0</div></div>
+    <div class="bar"><div class="lab">gps ماشین</div><div class="track"><div class="fill o" style="width:29.7%"></div></div><div class="val">29.7</div></div>
+    <div class="bar"><div class="lab">ردیاب خودرو</div><div class="track"><div class="fill o" style="width:28.4%"></div></div><div class="val">28.4</div></div>
+  </div>
+  <p class="chart-note">«دزدگیر خودرو» در ۴۹۲ کوئری سرچ کنسول اصلاً دیده نمی‌شود. یعنی گوگل نورون را برای این کلمه در نظر نمی‌گیرد.</p>
+
+  <h2>۲-۲. تقویم محتوایی چه نتیجه‌ای داد؟</h2>
+  <p>۱۴ مقالهٔ تقویم که از ۲۳ مهر تا ۸ آذر منتشر یا به‌روز شده‌اند، در ۳ ماه اخیر روی‌هم <b>حدود ۶۶ کلیک</b> آورده‌اند. در همین مدت، یک مقالهٔ قدیمی‌تر (علت آفلاین شدن ردیاب) به‌تنهایی ۱۸۶ کلیک آورده است. دلیل این تفاوت این است که مقالهٔ آفلاین به یک <b>مشکل واقعی کاربر</b> جواب می‌دهد، در حالی که بیشتر مقالات تقویم کلمات تجاری یا تکراری را هدف گرفته‌اند.</p>
+  <table>
+    <thead><tr><th>مقالهٔ تقویم</th><th class="n">کلیک</th><th class="n">نمایش</th><th class="n">جایگاه</th><th>تشخیص</th></tr></thead>
+    <tbody>
+      <tr><td>ردیاب خودرو (car-gps-tracker-guide)</td><td class="n">7</td><td class="n">351</td><td class="n">10.3</td><td>کلمهٔ خرید روی مقاله. نیت اشتباه.</td></tr>
+      <tr><td>انواع ردیاب خودرو</td><td class="n">3</td><td class="n">76</td><td class="n">21.8</td><td>درست، اما ضعیف و بدون لینک داخلی</td></tr>
+      <tr><td>سنسور سوخت خودرو</td><td class="n">2</td><td class="n">43</td><td class="n">7.6</td><td>چهارمین صفحه با موضوع سوخت</td></tr>
+      <tr><td>بهترین ردیاب خودرو (buying-guide)</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td><b>هیچ نمایشی نگرفته.</b> نسخهٔ تکراری.</td></tr>
+      <tr><td>خرید ردیاب خودرو</td><td class="n">0</td><td class="n">9</td><td class="n">15.9</td><td>کلمهٔ خرید روی مقاله</td></tr>
+      <tr><td>ردیاب خودرو دزدگیر دار</td><td class="n">1</td><td class="n">18</td><td class="n">9.9</td><td>تکراری با «ردیاب ۲ کاره»</td></tr>
+      <tr><td>محل نصب ردیاب خودرو</td><td class="n">0</td><td class="n">22</td><td class="n">13.5</td><td>باید بخشی از «آموزش نصب» باشد</td></tr>
+      <tr><td>ردیاب خودرو ۲ کاره</td><td class="n">1</td><td class="n">103</td><td class="n">11.5</td><td>تکراری</td></tr>
+      <tr><td>آیا ردیاب به ماشین آسیب می‌زند</td><td class="n">2</td><td class="n">11</td><td class="n">7.6</td><td>تقاضای کم. مناسب بخش FAQ.</td></tr>
+      <tr><td>ردیاب با باتری پشتیبان</td><td class="n">24</td><td class="n">333</td><td class="n">8.4</td><td><b>خوب.</b> مسئلهٔ واقعی کاربر.</td></tr>
+      <tr><td>دقت GPS خودرو</td><td class="n">0</td><td class="n">4</td><td class="n">6.0</td><td>تقاضای بسیار کم</td></tr>
+      <tr><td>ردیاب سیمکارت خور</td><td class="n">21</td><td class="n">647</td><td class="n">8.1</td><td><b>خوب.</b> با به‌روزرسانی می‌تواند به ۳ نتیجهٔ اول برسد.</td></tr>
+      <tr><td>ردیاب در پارکینگ زیرزمینی</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td>هیچ نمایشی نگرفته</td></tr>
+      <tr><td>خاموش کردن ماشین با ردیاب</td><td class="n">5</td><td class="n">190</td><td class="n">9.4</td><td>متوسط</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">۲-۳. نیت جست‌وجو اشتباه گرفته شده</h2>
+  <p>گوگل برای هر کلمه نوع خاصی از صفحه را نشان می‌دهد. پیش از نوشتن هر محتوا باید ۱۰ نتیجهٔ اول را نگاه کرد:</p>
+  <table>
+    <thead><tr><th>کلمه</th><th class="n">حجم ماهانه*</th><th>نتایج بالای گوگل</th><th>نوع صفحه‌ای که برنده است</th><th>صفحهٔ نورون</th></tr></thead>
+    <tbody>
+      <tr><td><b>ردیاب خودرو</b></td><td class="n">3,840</td><td>دیجی‌کالا، ترب، وایزر، پیام جی‌پی‌اس (صفحهٔ اصلی، رتبهٔ ۲)، آرا (دسته، رتبهٔ ۶)</td><td>صفحهٔ اصلی یا دستهٔ فروشگاهی</td><td><span class="tag t-drop">مقاله ✗</span></td></tr>
+      <tr><td>جی پی اس خودرو / ماشین</td><td class="n">2,340 / 1,260</td><td>پیام (صفحهٔ اصلی)، آرا (دسته)، کارسیمو</td><td>صفحهٔ اصلی یا دسته</td><td><span class="tag t-drop">ندارد</span></td></tr>
+      <tr><td>ردیاب ماشین</td><td class="n">880</td><td>آرا (دسته، رتبهٔ ۵)</td><td>دسته یا صفحهٔ اصلی</td><td><span class="tag t-drop">S350 رقیب صفحهٔ اصلی</span></td></tr>
+      <tr><td>قیمت ردیاب خودرو / لیست قیمت</td><td class="n">490 / 300</td><td>دیجی‌کالا، ترب، ایران رهیاب (لیست قیمت)</td><td>صفحهٔ قیمت تاریخ‌دار</td><td><span class="tag t-drop">ندارد</span></td></tr>
+      <tr><td>بهترین ردیاب خودرو</td><td class="n">490</td><td>وایزر (رتبهٔ ۱، راهنما)، سایه جی‌پی‌اس</td><td>راهنمای مقایسه‌ای</td><td><span class="tag t-merge">۱۰ صفحهٔ پراکنده</span></td></tr>
+      <tr><td>خرید ردیاب خودرو</td><td class="n">350</td><td>دیجی‌کالا، ترب، وایزر</td><td>صفحهٔ اصلی یا فروشگاه</td><td><span class="tag t-drop">مقاله ✗</span></td></tr>
+      <tr><td>ردیاب موتور / موتورسیکلت</td><td class="n">400 / 560</td><td>دیجی‌کالا، ترب، آرا (دسته)</td><td>دستهٔ موتور</td><td><span class="tag t-drop">noindex</span></td></tr>
+      <tr><td><b>دزدگیر خودرو / ماشین</b></td><td class="n">نیاز به استعلام</td><td>فروشگاه‌ها و دسته‌های دزدگیر</td><td>دسته یا لندینگ</td><td><span class="tag t-drop">ندارد</span></td></tr>
+      <tr><td>ایموبلایزر چیست</td><td class="n">1,120</td><td>وایزر رتبهٔ ۱ (مقاله)</td><td>مقاله</td><td><span class="tag t-new">فرصت</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">* حجم‌ها از داده‌های میزفا در گزارش ممیزی رقبا گرفته شده‌اند. حجم «دزدگیر خودرو» و «دزدگیر ماشین» در داده‌های فعلی نیست و باید از میزفا یا گوگل کی‌ورد پلنر استعلام شود.</p>
+
+  <h2>۲-۴. نقشهٔ رقابت داخلی (Cannibalization)</h2>
+  <div class="two">
+    <div class="card avoid"><h4>«بهترین / خرید ردیاب»: ۱۰ صفحه</h4>
+      <p class="small" style="margin:0">best-car-gps-tracker (جایگاه 17.9، با ۶۸ لینک داخلی) · best-car-tracker-iran (21.3) · best-gps-tracker-for-iranian-cars (8.6، <b>قوی‌ترین</b>) · best-car-tracker-guide · best-car-tracker-buying-guide (۰ نمایش) · بهترین-ردیاب-خودرو · بهترین-ردیاب-و-دزدگیر1403 · pre-buying-car-gps-guide (21.4) · buy-car-gps-tracker (15.9) · راهنمای-خرید-ردیاب-خودرو</p></div>
+    <div class="card avoid"><h4>«ردیاب دزدگیردار»: ۳ صفحه + ۱ رپورتاژ</h4>
+      <p class="small" style="margin:0">gps-tracker-with-car-alarm-vs-regular-tracker · two-in-one-car-tracker-alarm · car-alarm-or-tracker · رپورتاژ «ردیاب دزدگیردار یا نصب جداگانه». همهٔ این‌ها باید به <b>یک</b> مقاله تبدیل شوند که به لندینگ دزدگیر لینک می‌دهد.</p></div>
+    <div class="card avoid"><h4>«شنود»: ۶ صفحه</h4>
+      <p class="small" style="margin:0">audio-gps-tracker-guide (9.9) · car-tracker-record-audio · شنود-صدای-داخل-کابین-خودرو · شنود-صدا-داخل-کابین-ماشین-توسط-ردیاب1403 · ردیاب-شنود1403 · ردیاب-شنود-دار-قانونی-یا-غیرقانونی (174)</p></div>
+    <div class="card avoid"><h4>«سوخت»: ۴ صفحه + محصول</h4>
+      <p class="small" style="margin:0">car-fuel-sensor-guide · سنسور-سوخت · دستگاه-پایش-سوخت-fuel · محصول fuel-monitoring-device. در حالی که کوئری‌های واقعی «پایش سوخت تراکتور» و «قیمت جی‌پی‌اس سوخت تراکتور» (بیش از ۴۰۰ نمایش) صفحهٔ اختصاصی ندارند.</p></div>
+  </div>
+
+  <h2>۲-۵. نشتی‌های فنی که هر محتوای جدیدی را خنثی می‌کنند</h2>
+  <ul>
+    <li><b>۶۷ صفحهٔ ۴۰۴</b> بعد از انتقال از <code>/عنوان/</code> به <code>/blog/عنوان/</code> و از <code>/noron_products/</code> به <code>/product/</code>. فایل آمادهٔ ۶۰ ریدایرکت (<code>redirects-301.csv</code>) از ممیزی قبلی موجود است.</li>
+    <li><b>صفحات مهم noindex هستند.</b> «روش کار با ردیاب خودرو» (مسیر قدیمی آن ۲۷۳ کلیک داشته)، «تفاوت ردیاب و جی‌پی‌اس»، هشدار باز شدن در، هشدار قطع برق، و در دادهٔ گوگل دسته‌های سواری، سنگین و موتورسیکلت.</li>
+    <li><b>۱۹ خطای ۵xx</b> از لینک‌های دانلود توکن‌دار (<code>?ntph_manual_download</code>). منبع این لینک‌ها خود قالب صفحهٔ محصول است (بخش ۶).</li>
+    <li><b>ریچ‌ریزالت محصول از دست رفته است.</b> نمایش Product snippet از ۹۶۹ به ۴۴ رسیده و هم‌زمان نمایش صفحات S400+، S500 و Fleet بین ۵۸ تا ۷۹ درصد کم شده است.</li>
+    <li>دو خط نامعتبر (Markdown) داخل <code>robots.txt</code>. LCP آزمایشگاهی S600 ۶٫۴ ثانیه و S400T ۸٫۴ ثانیه. CLS فروشگاه ۰٫۴۵.</li>
+  </ul>
+</section>
+
+<!-- ========== COMPETITORS ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۳</span>رقبا روی «ردیاب خودرو» چه می‌کنند</h1>
+  <table>
+    <thead><tr><th>سایت</th><th class="n">DR</th><th class="n">بک‌لینک</th><th class="n">سهم فالو</th><th>صفحه‌ای که برای «ردیاب خودرو» رتبه گرفته</th><th>درس برای نورون</th></tr></thead>
+    <tbody>
+      <tr><td><b>پیام جی‌پی‌اس</b></td><td class="n">36</td><td class="n">3,500</td><td class="n">52%</td><td><b>صفحهٔ اصلی</b>: رتبهٔ ۲ برای «ردیاب خودرو»، «خرید ردیاب خودرو» و «جی پی اس ماشین». ۷۷ کلمه در ۳۰ نتیجهٔ اول.</td><td>صفحهٔ اصلی با کارت محصول و قیمت، به‌علاوهٔ منوی دسته‌بندی‌شده، کلمهٔ اصلی را می‌گیرد.</td></tr>
+      <tr><td><b>وایزر</b></td><td class="n">34</td><td class="n">2,200</td><td class="n">66%</td><td>راهنمای «بهترین ردیاب خودرو»: رتبهٔ ۱، با ۱۹ کلمه در ۳۰ نتیجهٔ اول</td><td>یک راهنمای مقایسه‌ای واحد با لینک به هر مدل. نه ۱۰ نسخهٔ پراکنده.</td></tr>
+      <tr><td><b>ایران رهیاب</b></td><td class="n">19</td><td class="n">1,100</td><td class="n">59%</td><td>صفحهٔ «قیمت ردیاب خودرو» و لیست قیمت</td><td>برای کلمات قیمت، صفحهٔ قیمت واقعی و تاریخ‌دار لازم است.</td></tr>
+      <tr><td><b>آرا ردیاب</b></td><td class="n">2</td><td class="n">1,300</td><td class="n">28%</td><td><b>دستهٔ «ردیاب خودرو»</b>: رتبهٔ ۶ برای «ردیاب خودرو»، «قیمت» و «خرید»</td><td><b>با DR کمتر از نورون</b> رتبهٔ ۶ گرفته است. یعنی تناسب صفحه از لینک مهم‌تر است.</td></tr>
+      <tr><td><b>کارسیمو</b></td><td class="n">3.5</td><td class="n">869</td><td class="n">42%</td><td>صفحهٔ محصولات و راهنمای فعال‌سازی</td><td>محتوای بعد از خرید (فعال‌سازی، اپ) کلمه‌های کم‌رقابت می‌گیرد.</td></tr>
+      <tr style="background:var(--brand-soft)"><td><b>نورون</b></td><td class="n">12</td><td class="n">690</td><td class="n"><b style="color:var(--bad)">9%</b></td><td>هیچ صفحه‌ای در ۳۰ نتیجهٔ اول نیست</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="call info avoid">
+    <h4>مهم‌ترین نکتهٔ رقبا</h4>
+    <p>آرا ردیاب با DR برابر ۲ در رتبهٔ ۶ «ردیاب خودرو» است و نورون با DR برابر ۱۲ در رتبهٔ ۲۸. پس <b>مشکل اول نورون لینک نیست، صفحهٔ هدف است.</b> آرا یک صفحهٔ دستهٔ فروشگاهی دارد که کلمه را در عنوان، H1، کارت‌های محصول و قیمت‌ها پوشش می‌دهد. نورون همین کلمه را به یک مقاله داده و صفحهٔ اصلی‌اش برندمحور است. رپورتاژ بعد از اصلاح صفحهٔ هدف اثر چندبرابری دارد.</p>
+  </div>
+
+  <h2>الگوهایی که از رقبا برمی‌داریم</h2>
+  <div class="three">
+    <div class="card avoid"><h4>معماری</h4><ul><li>منوی «ردیاب خودرو / موتور / سنگین / دزدگیر»</li><li>کارت محصول با قیمت و دکمه در صفحهٔ اصلی</li><li>لیست قیمت تاریخ‌دار</li></ul></div>
+    <div class="card avoid"><h4>محتوا</h4><ul><li>راهنمای «بهترین» با جدول مقایسه</li><li>محتوای بعد از خرید (نصب، فعال‌سازی، آفلاین)</li><li>تیتر «سؤال + وعدهٔ مشخص»</li></ul></div>
+    <div class="card avoid"><h4>لینک</h4><ul><li>رسانه‌های خودرویی مشترک: اسب‌بخار (۴ رقیب)، پدال (۳ رقیب)، خبرآنلاین، عصر خودرو</li><li>انکرهای موضوعی متنوع</li><li>هر رپورتاژ یک مقصد</li></ul></div>
+  </div>
+  <div class="call warn avoid"><h4>آنچه نباید تقلید شود</h4><p>۲۵ دامنه‌ای که بین هر ۵ رقیب مشترک‌اند، همگی <b>فهرست‌های خودکار یا سایت‌های تبلیغ خدمات سئو</b> هستند. پیام جی‌پی‌اس یک تیتر را در ۳۴ دامنه بازنشر کرده است. این الگوها برای نورون ارزشی ندارند و ریسک اسپم دارند.</p></div>
+</section>
+
+<!-- ========== STRATEGY ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۴</span>استراتژی: یک کلمه، یک صفحه</h1>
+  <p class="lead">کل استراتژی روی یک قاعده بنا شده است: <b>هر نیت جست‌وجو فقط یک صاحب در سایت دارد.</b> بقیهٔ صفحات به آن صاحب لینک می‌دهند، نه اینکه با آن رقابت کنند.</p>
+
+  <div class="flow avoid">
+    <div><b>۱. بازیابی</b>ریدایرکت‌ها، noindex، ۵xx، اسکیما</div><div class="arrow">←</div>
+    <div><b>۲. صفحات پول‌ساز</b>صفحهٔ اصلی، لندینگ دزدگیر، صفحهٔ قیمت، دسته‌ها</div><div class="arrow">←</div>
+    <div><b>۳. خوشه‌های پشتیبان</b>مقالات اطلاعاتی با لینک داخلی هدفمند</div><div class="arrow">←</div>
+    <div><b>۴. اعتبار</b>رپورتاژ با انکر برنامه‌ریزی‌شده</div>
+  </div>
+
+  <h2>۴-۱. نقشهٔ کلمه به صفحه (Keyword Map)</h2>
+  <table>
+    <thead><tr><th>صفحهٔ صاحب</th><th>کلمات اصلی</th><th>کلمات پشتیبان</th><th>اقدام</th></tr></thead>
+    <tbody>
+      <tr><td><b>صفحهٔ اصلی</b> <code>/</code></td><td>ردیاب خودرو، ردیاب ماشین، جی پی اس خودرو، جی پی اس ماشین</td><td>خرید ردیاب خودرو، ردیاب و دزدگیر خودرو، ردیاب اتومبیل، ردیاب خودرو نورون</td><td><span class="tag t-upd">بازسازی</span></td></tr>
+      <tr><td><b>لندینگ دزدگیر</b> <code>/product-category/car-alarm/</code></td><td>دزدگیر خودرو، دزدگیر ماشین</td><td>خرید دزدگیر ماشین، قیمت دزدگیر ماشین، دزدگیر ردیاب دار، دزدگیر و ردیاب خودرو</td><td><span class="tag t-new">جدید</span></td></tr>
+      <tr><td><b>صفحهٔ قیمت</b> <code>/shop/</code></td><td>قیمت ردیاب خودرو، لیست قیمت ردیاب خودرو</td><td>قیمت دزدگیر و ردیاب هوشمند، قیمت جی پی اس ماشین</td><td><span class="tag t-upd">بازسازی</span></td></tr>
+      <tr><td>دستهٔ موتور</td><td>ردیاب موتور، ردیاب موتورسیکلت</td><td>gps موتور، جی پی اس موتور سیکلت</td><td><span class="tag t-upd">ایندکس و محتوا</span></td></tr>
+      <tr><td>دستهٔ سنگین</td><td>ردیاب کامیون، ردیاب خودرو سنگین</td><td>ردیاب ناوگان، ردیاب یخچالی</td><td><span class="tag t-upd">ایندکس و محتوا</span></td></tr>
+      <tr><td>راهنمای «بهترین»</td><td>بهترین ردیاب خودرو، بهترین ردیاب خودرو ایرانی</td><td>بهترین جی پی اس خودرو، راهنمای خرید ردیاب</td><td><span class="tag t-merge">ادغام ۱۰ صفحه</span></td></tr>
+      <tr><td>صفحات محصول</td><td>ردیاب نورون S350، S600 و...</td><td>مشخصات، قیمت و نصب هر مدل</td><td><span class="tag t-upd">مدل‌محور شدن</span></td></tr>
+      <tr><td>وبلاگ</td><td colspan="2">کلمات اطلاعاتی: ردیاب خودرو چیست، آموزش نصب، هزینهٔ نصب دزدگیر، آفلاین شدن، سیمکارت، شنود، ایموبلایزر، دزدگیر تصویری، سازگاری با هر خودرو</td><td><span class="tag t-keep">لینک به صاحب</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>۴-۲. معماری پیشنهادی سایت</h2>
+  <div class="sitemap avoid">
+    <div class="lv1">صفحهٔ اصلی: «ردیاب خودرو و دزدگیر ماشین نورون»</div>
+    <div class="lv2">├─ ردیاب خودرو سواری (دسته، مقصد منو) ← S300 · S350 · S500 · S500 سایپا</div>
+    <div class="lv2">├─ <b>دزدگیر خودرو</b> (لندینگ جدید) ← S600 · S500 · S500 سایپا</div>
+    <div class="lv2">├─ ردیاب موتورسیکلت ← M250</div>
+    <div class="lv2">├─ ردیاب خودرو سنگین و ناوگان ← S400+ · S400T · ردیاب سازمانی · سامانهٔ ناوگان شهری</div>
+    <div class="lv2">├─ پایش سوخت ← FUEL</div>
+    <div class="lv2">├─ قیمت ردیاب و دزدگیر (فروشگاه با جدول قیمت تاریخ‌دار)</div>
+    <div class="lv2">└─ راهنماها (وبلاگ)</div>
+    <div class="lv3">├─ خوشهٔ خرید: بهترین ردیاب خودرو ← انواع ردیاب ← ردیاب خودرو چیست</div>
+    <div class="lv3">├─ خوشهٔ دزدگیر: بهترین دزدگیر ← هزینهٔ نصب دزدگیر ← دزدگیر تصویری ← ریموت فابریک ← سنسورها</div>
+    <div class="lv3">├─ خوشهٔ نصب و پشتیبانی: آموزش نصب ← آفلاین شدن ← سیمکارت ← اپلیکیشن</div>
+    <div class="lv3">└─ خوشهٔ سازگاری خودرو: پراید، پژو، سمند، دنا، تارا، ساینا، شاهین</div>
+  </div>
+  <p class="small">منوی اصلی فعلی «محصولات / تماس / پشتیبانی / وبلاگ / نمایندگان» است و هیچ دسته‌ای ندارد. منوی جدید باید از راست این باشد: ردیاب خودرو · دزدگیر خودرو · ردیاب موتور · خودرو سنگین · قیمت‌ها · راهنما · نمایندگی‌ها.</p>
+</section>
+
+<!-- ========== MONEY PAGES ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۵</span>نقشهٔ صفحات پول‌ساز</h1>
+
+  <h2 style="margin-top:0">۵-۱. صفحهٔ اصلی برای «ردیاب خودرو»</h2>
+  <table>
+    <thead><tr><th style="width:24%">عنصر</th><th>پیشنهاد</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td><b>ردیاب خودرو و دزدگیر ماشین نورون | خرید با نصب در محل و گارانتی ۲ ساله</b></td></tr>
+      <tr><td>Meta description</td><td>خرید ردیاب خودرو نورون با قیمت روز، نصب در محل توسط نماینده و پشتیبانی ۲۴ ساعته. مقایسهٔ مدل‌های ردیاب ماشین و دزدگیر ردیاب‌دار برای سواری، موتور و کامیون.</td></tr>
+      <tr><td>H1</td><td><b>ردیاب خودرو و دزدگیر ماشین نورون</b></td></tr>
+      <tr><td>بالای صفحه</td><td>یک جملهٔ ارزش: «موقعیت زنده، هشدار سرقت و خاموش کردن از راه دور، با نصب در شهر شما»، به‌همراه ۳ کارت مدل پرفروش (S350، S600، S300) با <b>قیمت و دکمهٔ خرید</b>.</td></tr>
+      <tr><td>بخش ۱: انتخاب سریع</td><td>جدول مقایسهٔ همهٔ مدل‌ها: کاربرد، ولتاژ، امکانات کلیدی، قیمت، هزینهٔ نصب، و لینک به هر محصول</td></tr>
+      <tr><td>بخش ۲: قیمت ردیاب خودرو ۱۴۰۵</td><td>جدول کوتاه قیمت با تاریخ به‌روزرسانی و لینک «لیست کامل قیمت» به صفحهٔ قیمت</td></tr>
+      <tr><td>بخش ۳: هزینهٔ کل سال اول</td><td>دستگاه + نصب + سیم‌کارت + اشتراک. این مزیت رقابتی‌ای است که رقبا شفاف نمی‌گویند.</td></tr>
+      <tr><td>بخش ۴: مناسب ماشین شما</td><td>فهرست سازگاری: پراید، پژو، سمند، دنا، تیبا، ساینا، کوییک، تارا و ۲۴ ولت. لینک به مقالات سازگاری.</td></tr>
+      <tr><td>بخش ۵: ردیاب یا دزدگیر؟</td><td>۲ پاراگراف کوتاه و لینک با انکر <b>«دزدگیر خودرو»</b> به لندینگ دزدگیر</td></tr>
+      <tr><td>بخش ۶: اعتماد</td><td>عکس واقعی نصب، تعداد نماینده‌ها با نقشه، گارانتی، بیمه، نظرات مشتریان، نماد اعتماد</td></tr>
+      <tr><td>بخش ۷: FAQ</td><td>۶ تا ۸ سؤال واقعی از کوئری‌ها: قیمت، نصب، بدون اینترنت، باتری، سیم‌کارت، آسیب به ماشین</td></tr>
+      <tr><td>حجم متن</td><td>۱٬۰۰۰ تا ۱٬۵۰۰ کلمه زیر کارت‌ها. متن نباید جای محصولات را بگیرد.</td></tr>
+      <tr><td>اسکیما</td><td>Organization + LocalBusiness (نام یکسان «نورون») + FAQPage + ItemList محصولات</td></tr>
+    </tbody>
+  </table>
+  <div class="call warn avoid"><h4>هم‌زمان با تغییر صفحهٔ اصلی، این صفحات باید از «ردیاب خودرو» کنار بکشند</h4>
+    <ul>
+      <li>Title صفحهٔ S350 («قیمت و خرید <b>ردیاب ماشین سواری</b> فول آپشن…») به Title مدل‌محور تغییر کند (بخش ۶).</li>
+      <li>مقالهٔ <code>car-gps-tracker-guide</code> به «ردیاب خودرو چیست؟» تغییر هدف دهد و در پاراگراف اول با انکر «ردیاب خودرو» به صفحهٔ اصلی لینک بدهد.</li>
+      <li>مقالهٔ <code>buy-car-gps-tracker</code> با ۳۰۱ به راهنمای «بهترین ردیاب» ادغام شود.</li>
+    </ul></div>
+
+  <h2>۵-۲. لندینگ جدید «دزدگیر خودرو»</h2>
+  <table>
+    <thead><tr><th style="width:24%">عنصر</th><th>پیشنهاد</th></tr></thead>
+    <tbody>
+      <tr><td>URL</td><td><code>/product-category/car-alarm/</code> (دستهٔ ووکامرس با محتوای کامل، هم‌خوان با اسلاگ انگلیسی محصولات)</td></tr>
+      <tr><td>Title</td><td><b>دزدگیر خودرو | قیمت و خرید دزدگیر ماشین ردیاب‌دار ۱۴۰۵ – نورون</b></td></tr>
+      <tr><td>H1</td><td><b>دزدگیر خودرو؛ دزدگیر ماشین با ردیاب و هشدار روی موبایل</b></td></tr>
+      <tr><td>محصولات</td><td>S600 (دزدگیر و ردیاب)، S500، S500 سایپا. S350 به‌عنوان «ردیاب برای ماشینی که دزدگیر دارد».</td></tr>
+      <tr><td>محتوا (۱٬۰۰۰ تا ۱٬۳۰۰ کلمه)</td><td>انواع دزدگیر (ساده، تصویری، سیمکارتی، ردیاب‌دار) در یک جدول · چرا ردیاب‌دار · سازگاری با ریموت فابریک · هزینهٔ نصب (لینک به مقالهٔ هزینه) · گارانتی · FAQ</td></tr>
+      <tr><td>لینک‌های ورودی</td><td>از منوی اصلی، صفحهٔ اصلی، S600، S500، و همهٔ مقالات دزدگیر (هزینهٔ نصب، پژو پارس، برد ریموت، دزدگیر تصویری، دزدگیر یا ردیاب)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۵-۳. صفحهٔ قیمت (فروشگاه)</h2>
+  <p>صفحهٔ <code>/shop/</code> در ۳ ماه ۳٬۳۲۸ نمایش با جایگاه ۳٫۵ داشته، اما CTR آن فقط ۱٫۶٪ بوده است. Title به <b>«قیمت ردیاب خودرو و دزدگیر ماشین | لیست قیمت آذر ۱۴۰۵ نورون»</b> تغییر کند. بالای کارت‌ها یک جدول قیمت با <b>تاریخ به‌روزرسانی</b> قرار بگیرد که هزینهٔ نصب را هم جدا نشان دهد. تاریخ هر ماه به‌روز شود.</p>
+</section>
+
+<!-- ========== PRODUCT S350 ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۶</span>بررسی صفحهٔ محصول S350</h1>
+  <p>از روی فایل HTML و اسکرین‌شات ۸ آذر بررسی شد: <code>/product/noron-s350-gps-tracker/</code></p>
+  <div class="two">
+    <div class="call good avoid" style="margin-top:0"><h4>نقاط قوت</h4><ul>
+      <li>یک H1، canonical درست، index</li>
+      <li>جدول مشخصات کامل و جدول مقایسه با مدل‌های دیگر</li>
+      <li>بخش «آیا S350 برای شما مناسب است؟»، که عالی است</li>
+      <li>اسکیمای Product با offers و امتیاز ۴٫۶۷ از ۳ نظر</li>
+      <li>قیمت (۱۵٬۰۰۰٬۰۰۰ تومان)، اقساط، گارانتی و نصب در محل</li>
+    </ul></div>
+    <div class="call bad avoid" style="margin-top:0"><h4>مشکلات</h4><ul>
+      <li>Title کلمهٔ <b>«ردیاب ماشین سواری»</b> را هدف گرفته و H2 اول «خرید ردیاب خودرو…» است. این صفحه رقیب صفحهٔ اصلی شده است.</li>
+      <li>بخش «قیمت و هزینه نصب» می‌گوید «قیمت را در فروشگاه بررسی کنید»، در حالی که قیمت روی همین صفحه هست. <b>هیچ عددی برای نصب</b> داده نشده.</li>
+      <li>تصویر اصلی محصول یک <b>تصویر ساخته‌شده با هوش مصنوعی</b> است (فایل <code>ChatGPT-Image-Jun-21-2026…</code>). این برای اعتماد و Merchant listing ضعیف است.</li>
+      <li><b>۴۳ تصویر از ۷۸ تصویر</b> alt ندارند.</li>
+    </ul></div>
+  </div>
+  <h3>اشکالات قالب که روی همهٔ محصولات تکرار می‌شوند</h3>
+  <table>
+    <thead><tr><th>مشکل</th><th>اثر</th><th>اصلاح</th></tr></thead>
+    <tbody>
+      <tr><td>لینک به <code>/blog/what-is-obd-tracker/</code></td><td>این صفحه ۴۰۴ است</td><td>مقاله را بازگردانید یا لینک را حذف کنید</td></tr>
+      <tr><td>لینک به <code>/دانلود-نرم-افزار/</code></td><td>صفحهٔ ریدایرکتی</td><td>لینک مستقیم به <code>/download-app/</code></td></tr>
+      <tr><td>لینک توکن‌دار <code>?ntph_manual_download=1106&amp;ntph_token=…</code></td><td><b>منبع ۱۹ خطای ۵xx</b> در سرچ کنسول</td><td>لینک مستقیم PDF و <code>rel="nofollow"</code> برای دانلودهای پویا</td></tr>
+      <tr><td>متن‌های فوتر و ابزارک‌ها به‌صورت H2/H3 («تمامی حقوق…»، «%تخفیف ویژه»، «سبد خرید»، «نمایندگان»)</td><td>ساختار عنوان‌ها را به هم می‌ریزد</td><td>به div یا p تبدیل شوند</td></tr>
+      <tr><td>متن «تخفیف ۴٫۵ میلیونی TP45ONA» ۸ بار در HTML تکرار شده (نوار متحرک)</td><td>متن تکراری و شبیه اسپم</td><td>یک بار با <code>aria-hidden</code> برای کپی‌ها</td></tr>
+      <tr><td>برند در اسکیما «نورون کار»، سازمان «شرکت ارغوان طوس مشرق زمین | نورون» و سایت «نورون»</td><td>هویت برند (Entity) مبهم می‌شود</td><td>همه‌جا «نورون»، و نام حقوقی فقط در legalName</td></tr>
+      <tr><td>aggregateRating از ۳ نظر، بدون review</td><td>ریچ‌ریزالت ضعیف</td><td>جمع‌آوری نظر واقعی از خریداران با پیامک بعد از نصب</td></tr>
+    </tbody>
+  </table>
+  <h3>بازنویسی پیشنهادی</h3>
+  <ul>
+    <li><b>Title:</b> ردیاب نورون S350 | قیمت، مشخصات و امکانات ردیاب فول آپشن سواری</li>
+    <li><b>H2 اول:</b> «ردیاب S350 برای کدام خودروها مناسب است؟»، به‌جای «خرید ردیاب خودرو».</li>
+    <li><b>بخش قیمت:</b> عدد دقیق قیمت، بازهٔ اجرت نصب، هزینهٔ سیم‌کارت و اشتراک، و تاریخ به‌روزرسانی.</li>
+    <li><b>محتوای عمومی</b> (ردیابی آنلاین چیست، حصار جغرافیایی چیست و...) کوتاه شود و به راهنماهای وبلاگ لینک بدهد. صفحهٔ محصول باید به نیت <b>مدل</b> جواب بدهد، نه نیت «ردیاب خودرو».</li>
+    <li>یک لینک متنی در پاراگراف اول با انکر <b>«ردیاب خودرو»</b> به صفحهٔ اصلی.</li>
+  </ul>
+</section>
+
+<!-- ========== CALENDAR AUDIT ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۷</span>نقد تقویم محتوایی مهر تا دی</h1>
+  <div class="call bad avoid"><h4>مشکلات ساختاری تقویم</h4><ul>
+    <li><b>۱۰۰٪ مقالهٔ وبلاگ است.</b> هیچ ردیفی برای صفحهٔ اصلی، دسته یا لندینگ وجود ندارد، در حالی که کلمات هدف شما تجاری‌اند.</li>
+    <li><b>فقط ۴ ردیف از ۲۸ ردیف مستقیماً دربارهٔ دزدگیر است</b> و همهٔ آن‌ها دنباله‌ای و کم‌جست‌وجو هستند (سنسور ضربه، سنسور چشمی، سیمکارتی، ریموت فابریک).</li>
+    <li>ستون «کلاستر» هست، اما <b>صفحهٔ ستون (Pillar) و نقشهٔ لینک داخلی</b> تعریف نشده است.</li>
+    <li>برای هر ردیف <b>صفحهٔ مقصد لینک و انکر</b> مشخص نشده است.</li>
+    <li>چند ردیف موضوع تکراری یا بسیار کم‌تقاضا دارند (پارکینگ زیرزمینی، دقت GPS، هشدار سرعت).</li>
+  </ul></div>
+  <table>
+    <thead><tr><th class="n">تاریخ</th><th>موضوع</th><th class="n">نتیجه/وضعیت</th><th class="n">حکم</th><th>اقدام</th></tr></thead>
+    <tbody>
+      <tr><td class="n">07/23</td><td>ردیاب خودرو چیست؟</td><td class="n">7 کلیک</td><td class="n"><span class="tag t-move">تغییر هدف</span></td><td>هدف «ردیاب خودرو چیست» و لینک به صفحهٔ اصلی</td></tr>
+      <tr><td class="n">07/26</td><td>انواع ردیاب خودرو</td><td class="n">3 · pos 21.8</td><td class="n"><span class="tag t-upd">به‌روزرسانی</span></td><td>جدول انواع با لینک به دسته‌ها</td></tr>
+      <tr><td class="n">07/30</td><td>سنسور سوخت خودرو</td><td class="n">2 کلیک</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>در خوشهٔ سوخت، صفحهٔ «پایش سوخت تراکتور»</td></tr>
+      <tr><td class="n">08/03</td><td>بهترین ردیاب خودرو</td><td class="n"><b>0 نمایش</b></td><td class="n"><span class="tag t-merge">ادغام</span></td><td>۳۰۱ به راهنمای واحد «بهترین»</td></tr>
+      <tr><td class="n">08/07</td><td>خرید ردیاب خودرو</td><td class="n">9 نمایش</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>کلمه به صفحهٔ اصلی. ۳۰۱ به راهنمای «بهترین».</td></tr>
+      <tr><td class="n">08/10</td><td>ردیاب دزدگیردار</td><td class="n">1 کلیک</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>با ۰۸/۱۷ و car-alarm-or-tracker در یک مقاله</td></tr>
+      <tr><td class="n">08/14</td><td>محل نصب ردیاب</td><td class="n">22 نمایش</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>بخشی از «آموزش نصب ردیاب خودرو»</td></tr>
+      <tr><td class="n">08/17</td><td>ردیاب ۲ کاره</td><td class="n">1 کلیک</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>همان مقالهٔ ۰۸/۱۰</td></tr>
+      <tr><td class="n">08/21</td><td>آسیب ردیاب به ECU</td><td class="n">2 کلیک</td><td class="n"><span class="tag t-keep">نگه‌داشتن</span></td><td>لینک به صفحهٔ اصلی و FAQ</td></tr>
+      <tr><td class="n">08/24</td><td>باتری پشتیبان</td><td class="n">24 کلیک</td><td class="n"><span class="tag t-keep">نگه‌داشتن</span></td><td>لینک به محصولات دارای باتری</td></tr>
+      <tr><td class="n">08/28</td><td>دقت GPS</td><td class="n">4 نمایش</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>در مقالهٔ «آفلاین شدن ردیاب»</td></tr>
+      <tr><td class="n">09/01</td><td>ردیاب سیمکارت خور</td><td class="n">21 کلیک</td><td class="n"><span class="tag t-upd">به‌روزرسانی</span></td><td>هدف «ماژول/جی‌پی‌اس سیمکارت خور»</td></tr>
+      <tr><td class="n">09/05</td><td>پارکینگ زیرزمینی</td><td class="n"><b>0 نمایش</b></td><td class="n"><span class="tag t-merge">ادغام</span></td><td>در مقالهٔ آفلاین</td></tr>
+      <tr><td class="n">09/08</td><td>خاموش کردن ماشین</td><td class="n">5 کلیک</td><td class="n"><span class="tag t-keep">نگه‌داشتن</span></td><td>ادغام ۰۹/۱۵ در همین مقاله</td></tr>
+      <tr><td class="n">09/12</td><td>هشدار روشن شدن خودرو</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-drop">حذف</span></td><td>بخشی از مقالهٔ اپلیکیشن</td></tr>
+      <tr><td class="n">09/15</td><td>قطع‌کن موتور (رله)</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>در «خاموش کردن ماشین»</td></tr>
+      <tr><td class="n">09/19</td><td>هشدار سرعت غیرمجاز</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-drop">حذف</span></td><td>بخشی از مقالهٔ اپلیکیشن</td></tr>
+      <tr><td class="n">09/22</td><td>بهترین ردیاب خودروهای ایرانی</td><td class="n">35 کلیک · pos 8.6</td><td class="n"><span class="tag t-keep">صفحهٔ صاحب</span></td><td><b>راهنمای واحد «بهترین ردیاب خودرو ۱۴۰۵»</b></td></tr>
+      <tr><td class="n">09/26</td><td>دزدگیر با ریموت فابریک</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-keep">نگه‌داشتن</span></td><td>لینک به لندینگ دزدگیر (هفتهٔ ۱۱)</td></tr>
+      <tr><td class="n">09/29</td><td>ردیاب شرکت اجاره خودرو</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-drop">تعویق</span></td><td>B2B با اولویت پایین</td></tr>
+      <tr><td class="n">10/03</td><td>بهینه‌سازی مسیر ناوگان</td><td class="n">15 نمایش</td><td class="n"><span class="tag t-drop">تعویق</span></td><td>—</td></tr>
+      <tr><td class="n">10/06</td><td>دزدگیر سیمکارتی</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-keep">نگه‌داشتن</span></td><td>خوشهٔ دزدگیر (هفتهٔ ۸)</td></tr>
+      <tr><td class="n">10/10</td><td>اپلیکیشن ردیاب</td><td class="n">1,618 نمایش · CTR 1.4%</td><td class="n"><span class="tag t-upd">به‌روزرسانی</span></td><td>بازنویسی Title برای CTR، با هشدارها به‌عنوان بخش</td></tr>
+      <tr><td class="n">10/13</td><td>سنسور ضربه</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>با ۱۰/۲۰: «سنسورهای دزدگیر خودرو»</td></tr>
+      <tr><td class="n">10/17</td><td>آفلاین شدن ردیاب</td><td class="n"><b>186 کلیک</b></td><td class="n"><span class="tag t-upd">به‌روزرسانی</span></td><td>جلو بیفتد به هفتهٔ ۳</td></tr>
+      <tr><td class="n">10/20</td><td>سنسور چشمی</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>با ۱۰/۱۳</td></tr>
+      <tr><td class="n">10/24</td><td>ردیاب شنوددار</td><td class="n">857 نمایش · pos 9.9</td><td class="n"><span class="tag t-merge">ادغام</span></td><td>ادغام ۶ صفحهٔ شنود</td></tr>
+      <tr><td class="n">10/27</td><td>ردیاب خودرو سنگین</td><td class="n">برنامه‌ریزی‌شده</td><td class="n"><span class="tag t-move">تغییر نوع</span></td><td>به‌جای مقاله، دستهٔ سنگین تقویت شود</td></tr>
+    </tbody>
+  </table>
+  <p class="small">ادغام یعنی محتوای خوب صفحهٔ ضعیف‌تر به صفحهٔ صاحب منتقل شود و URL ضعیف با ۳۰۱ به آن برود. لینک‌های داخلی هم به URL جدید اصلاح شوند. پیش از ادغام، کوئری‌های هر دو صفحه را در سرچ کنسول (Query × Page) مقایسه کنید.</p>
+</section>
+
+<!-- ========== REPORTAGE ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۸</span>بررسی رپورتاژهای آماده و استراتژی رپورتاژ</h1>
+  <h2 style="margin-top:0">۸-۱. بررسی ۴ فایل آماده</h2>
+  <table>
+    <thead><tr><th style="width:23%">رپورتاژ</th><th class="n">کلمه</th><th>لینک‌ها و انکرها</th><th>مشکل اصلی</th><th class="n">حکم</th></tr></thead>
+    <tbody>
+      <tr><td>ردیاب دزدگیردار یا نصب جداگانه؟</td><td class="n">531</td><td>۵ مقصد: S600، S350، S400+، shop، صفحهٔ اصلی («ردیاب و دزدگیر خودرو نورون»)</td><td>کوتاه است. ۵ مقصد زیاد است. بخش S400+ (کامیون) به موضوع دزدگیر سواری ربطی ندارد. به لندینگ دزدگیر لینک نمی‌دهد چون هنوز ساخته نشده.</td><td class="n"><span class="tag t-upd">اصلاح و انتشار</span></td></tr>
+      <tr><td>ردیابی ماشین بدون اینترنت (پیامکی)</td><td class="n">920</td><td>S350، shop، صفحهٔ اصلی («ردیاب GPS خودرو»)</td><td>موضوع به‌خاطر قطعی‌های اینترنت بسیار به‌موقع است. انکر صفحهٔ اصلی باید «ردیاب خودرو» باشد.</td><td class="n"><span class="tag t-keep">انتشار با اصلاح انکر</span></td></tr>
+      <tr><td>ردیاب سازمانی ناوگان (۴ مدل)</td><td class="n">1,015</td><td>S400+، دستهٔ سنگین، صفحهٔ اصلی («سیستم ردیابی خودرو نورون»)</td><td>B2B و کم‌جست‌وجو. FAQ آن با فایل یخچالی تکراری است.</td><td class="n"><span class="tag t-merge">یکی از دو</span></td></tr>
+      <tr><td>ردیاب کامیون یخچالی</td><td class="n">784</td><td>S400T، دستهٔ سنگین، صفحهٔ اصلی («ردیاب سازمانی نورون»)</td><td>تقریباً هم‌موضوع با فایل ناوگان، با سؤالات FAQ یکسان</td><td class="n"><span class="tag t-drop">ادغام یا به وبلاگ</span></td></tr>
+    </tbody>
+  </table>
+  <div class="call bad avoid"><h4>اشکالات مشترک هر ۴ فایل (قبل از ارسال به رسانه اصلاح شود)</h4><ul>
+    <li><b>لینک‌ها تکه‌تکه شده‌اند.</b> هر انکر در فایل Word به چند لینک جدا شکسته شده: ۳۸ تکه لینک برای ۵ انکر در فایل دزدگیر و ۲۲ تکه برای ۳ انکر در فایل ناوگان. موقع انتشار ممکن است به چند تگ <code>&lt;a&gt;</code> پشت‌سرهم تبدیل شود. هر لینک را یک بار و یکپارچه بسازید.</li>
+    <li><b>هیچ تصویری alt ندارد</b> (۳ تا ۵ تصویر در هر فایل).</li>
+    <li><b>تیترها به سبک Title سئو هستند</b> («X | Y»)، نه تیتر رسانه‌ای. رپورتاژهای موفق رقبا تیتر سؤال‌محور دارند، مثل «هزینه نصب جی پی اس روی ماشین چقدر است؟» یا «۷ پله تا انتخاب بهترین ردیاب خودرو».</li>
+    <li><b>نام نورون ۱۲ تا ۱۷ بار</b> در متن ۵۰۰ تا ۱۰۰۰ کلمه‌ای آمده است. متن تبلیغاتی به نظر می‌رسد. حداکثر ۴ تا ۶ بار کافی است.</li>
+    <li><b>هیچ‌کدام صفحهٔ اصلی را با «ردیاب خودرو» هدف نگرفته‌اند.</b> ۳ رپورتاژ به دستهٔ سنگین و محصولات کامیون می‌روند، یعنی جایی که حجم جست‌وجو کم است. دستهٔ سنگین هم در دادهٔ گوگل noindex ثبت شده است.</li>
+  </ul></div>
+
+  <h2>۸-۲. قوانین رپورتاژ از این به بعد</h2>
+  <div class="two">
+    <div class="card avoid"><h4>محتوا</h4><ul>
+      <li>۱٬۲۰۰ تا ۱٬۸۰۰ کلمه، با تیتر سؤال یا وعدهٔ مشخص</li>
+      <li>یک زاویهٔ خبری یا کاربردی (هزینه، سرقت، سفر، قطعی اینترنت)</li>
+      <li>جدول یا چک‌لیست قابل استفاده، و عکس واقعی با alt</li>
+      <li>متن هر رپورتاژ یکتا باشد و هرگز در چند رسانه بازنشر نشود</li>
+    </ul></div>
+    <div class="card avoid"><h4>لینک</h4><ul>
+      <li><b>حداکثر ۲ لینک:</b> یکی موضوعی به صفحهٔ هدف، یکی برند یا URL</li>
+      <li>لینک موضوعی در ۳۰٪ اول متن</li>
+      <li>صفحهٔ مقصد قبل از انتشار ایندکس، ۲۰۰ و بدون noindex باشد</li>
+      <li>ترکیب انکرها در ۳ ماه: <b>عین کلمه ≤ ۲۵٪</b> · نیمه‌منطبق ۳۵٪ · برند/URL ۳۰٪ · عمومی ۱۰٪</li>
+    </ul></div>
+  </div>
+  <div class="call info avoid"><h4>انتخاب رسانه</h4><p>اولویت با رسانه‌های خودرویی و فناوری است که ترافیک ارگانیک واقعی دارند و رقبا در آن‌ها حضور دارند: اسب‌بخار، پدال، عصر خودرو، آی‌تی‌رسان، خبرآنلاین (بخش خودرو). <b>دامنه‌های فهرست خودکار و سایت‌های تبلیغ سئو</b> که بین همهٔ رقبا مشترک‌اند ممنوع هستند. پیش از خرید، Title چند مقالهٔ آن رسانه را در گوگل جست‌وجو کنید. اگر ایندکس نیستند، آن رسانه را نخرید.</p></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">۸-۳. برنامهٔ ۱۲ رپورتاژ (۴ در ماه)</h2>
+  <table>
+    <thead><tr><th class="n">#</th><th class="n">هفته</th><th>تیتر پیشنهادی</th><th>مقصد</th><th>انکر موضوعی</th><th>نوع رسانه</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="n">1</td><td>۷ معیار انتخاب ردیاب خودرو در ۱۴۰۵؛ قبل از خرید این‌ها را چک کنید</td><td>صفحهٔ اصلی</td><td><b>ردیاب خودرو</b></td><td>خودرویی</td></tr>
+      <tr><td class="n">2</td><td class="n">2</td><td>ردیاب دزدگیردار بخریم یا ردیاب و دزدگیر جدا؟ (فایل آماده، اصلاح‌شده)</td><td>لندینگ دزدگیر</td><td>دزدگیر ردیاب‌دار</td><td>خودرویی</td></tr>
+      <tr><td class="n">3</td><td class="n">3</td><td>ماشین را بدون اینترنت هم پیدا کنید؛ ردیابی با پیامک چطور کار می‌کند؟ (فایل آماده)</td><td>صفحهٔ اصلی</td><td>ردیاب ماشین</td><td>فناوری/خبری</td></tr>
+      <tr><td class="n">4</td><td class="n">4</td><td>ردیاب ناوگان حمل‌ونقل؛ توقف، دما و سوخت را چطور کنترل کنیم؟ (ادغام دو فایل ناوگان)</td><td>دستهٔ سنگین (بعد از ایندکس)</td><td>ردیاب کامیون</td><td>حمل‌ونقل/اقتصادی</td></tr>
+      <tr><td class="n">5</td><td class="n">5</td><td>هزینهٔ واقعی ردیاب خودرو در سال اول چقدر است؟ دستگاه، نصب، سیم‌کارت و اشتراک</td><td>صفحهٔ قیمت</td><td>قیمت ردیاب خودرو</td><td>اقتصادی/خبری</td></tr>
+      <tr><td class="n">6</td><td class="n">6</td><td>۵ شگرد رایج سرقت خودرو در زمستان و دزدگیری که جلوی آن را می‌گیرد</td><td>لندینگ دزدگیر</td><td>دزدگیر ماشین</td><td>خبری عمومی</td></tr>
+      <tr><td class="n">7</td><td class="n">7</td><td>ردیاب برای پراید، پژو و سمند؛ کدام مدل با برق ماشین شما سازگار است؟</td><td>صفحهٔ اصلی</td><td>ردیاب خودرو نورون (برند)</td><td>خودرویی</td></tr>
+      <tr><td class="n">8</td><td class="n">8</td><td>دزدگیر با ریموت فابریک؛ می‌شود ریموت کارخانه را نگه داشت؟</td><td>لندینگ دزدگیر</td><td>دزدگیر خودرو نورون (برند)</td><td>خودرویی</td></tr>
+      <tr><td class="n">9</td><td class="n">9</td><td>قبل از سفر نوروز؛ چک‌لیست امنیت خودرو در ۱۰ دقیقه</td><td>صفحهٔ اصلی</td><td><b>ردیاب خودرو</b></td><td>خبری/سبک زندگی</td></tr>
+      <tr><td class="n">10</td><td class="n">10</td><td>دزدگیر تصویری یا دزدگیر ردیاب‌دار؟ مقایسهٔ برد، هشدار و هزینه</td><td>لندینگ دزدگیر</td><td><b>دزدگیر خودرو</b></td><td>فناوری</td></tr>
+      <tr><td class="n">11</td><td class="n">11</td><td>بهترین ردیاب خودرو ۱۴۰۵؛ مقایسهٔ ۵ مدل پرفروش بازار</td><td>راهنمای «بهترین»</td><td>بهترین ردیاب خودرو</td><td>فناوری</td></tr>
+      <tr><td class="n">12</td><td class="n">12</td><td>پایش سوخت تراکتور با GPS؛ ثبت‌نام، هزینه و کاربرد</td><td>محصول FUEL</td><td>دستگاه پایش سوخت</td><td>کشاورزی/صنعت</td></tr>
+    </tbody>
+  </table>
+  <p>هر رپورتاژ یک لینک دوم هم دارد: برند (نورون) یا URL خام (noroncar.ir) به صفحهٔ اصلی. با این ترکیب، ۲۴ لینک در ۳ ماه ساخته می‌شود: ۵ انکر عین کلمه (۲۱٪)، ۵ نیمه‌منطبق، ۲ برند موضوعی و ۱۲ برند یا URL.</p>
+  <div class="bars">
+    <div class="chart-title">توزیع مقصد ۱۲ لینک موضوعی</div>
+    <div class="bar"><div class="lab">صفحهٔ اصلی (ردیاب خودرو)</div><div class="track"><div class="fill" style="width:33.3%"></div></div><div class="val">4</div></div>
+    <div class="bar"><div class="lab">لندینگ دزدگیر</div><div class="track"><div class="fill" style="width:33.3%"></div></div><div class="val">4</div></div>
+    <div class="bar"><div class="lab">صفحهٔ قیمت و راهنمای «بهترین»</div><div class="track"><div class="fill" style="width:16.7%"></div></div><div class="val">2</div></div>
+    <div class="bar"><div class="lab">دستهٔ سنگین و FUEL</div><div class="track"><div class="fill" style="width:16.7%"></div></div><div class="val">2</div></div>
+  </div>
+</section>
+
+<!-- ========== WEEKLY PLAN ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۹</span>برنامهٔ هفته‌به‌هفته</h1>
+  <p>هر ماه شامل ۸ محتوا (جدید، بازنویسی یا ادغام) و ۴ رپورتاژ است. در ماه اول، دو مورد از ۸ محتوا متن صفحات پول‌ساز است، یعنی صفحهٔ اصلی و لندینگ دزدگیر. کارهای فنی را توسعه‌دهنده یا مدیر سایت انجام می‌دهد و جزو این ظرفیت حساب نمی‌شود.</p>
+  <div class="month"><b>ماه اول · ۹ آذر تا ۵ دی: تکان</b><span>بازیابی فنی + صفحات پول‌ساز + صفحاتی که در جایگاه ۵ تا ۱۵ هستند</span></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۱</b><span>۹ تا ۱۴ آذر</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>ورود ۶۰ ریدایرکت از <code>redirects-301.csv</code> و تصمیم دربارهٔ ۶ مورد CHECK</li><li>بازگرداندن <code>what-is-obd-tracker</code></li><li>رفع noindex: «روش کار»، «تفاوت ردیاب و GPS»، هشدار در، قطع برق، دسته‌ها</li><li>اصلاح robots.txt</li><li>Title و H1 جدید صفحهٔ اصلی. Title مدل‌محور برای S350 و S600.</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>ادغام</b> ← «بهترین ردیاب خودرو ۱۴۰۵» روی <code>best-gps-tracker-for-iranian-cars</code>، با ۳۰۱ از ۸ نسخهٔ دیگر</li><li><b>به‌روزرسانی</b> ← «هزینه و اجرت نصب دزدگیر ماشین ۱۴۰۵» (<code>car-alarm-cost</code>، ۱٬۴۵۳ نمایش، جایگاه ۷٫۵) با جدول قیمت</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۱: «۷ معیار انتخاب ردیاب خودرو» ← صفحهٔ اصلی · انکر «ردیاب خودرو»</li></ul></div>
+  </div><div class="done">پایان هفته: Validate Fix برای گروه‌های 404 و noindex زده شده. Title جدید صفحهٔ اصلی منتشر شده.</div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۲</b><span>۱۵ تا ۲۱ آذر</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>حذف لینک‌های توکن‌دار دانلود از قالب محصول</li><li>یکسان‌سازی برند در اسکیما و تست Rich Results</li><li>عکس واقعی به‌جای تصویر هوش مصنوعی. alt برای همهٔ تصاویر محصولات.</li><li>تبدیل H2/H3 فوتر و ابزارک‌ها</li><li>منوی جدید (بخش ۴-۲)</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>متن صفحهٔ اصلی</b>: ۱٬۲۰۰ کلمه، جدول مقایسه، قیمت، سازگاری و FAQ (بخش ۵-۱)</li><li><b>لندینگ جدید «دزدگیر خودرو»</b> <code>/product-category/car-alarm/</code> (بخش ۵-۲)</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۲: «ردیاب دزدگیردار یا جدا؟»: نسخهٔ اصلاح‌شدهٔ فایل آماده، ۱٬۲۰۰ کلمه، بدون بخش S400+ ← لندینگ دزدگیر</li></ul></div>
+  </div><div class="done">پایان هفته: لندینگ دزدگیر ایندکس‌شدنی است و از منو و صفحهٔ اصلی لینک گرفته. درخواست ایندکس ثبت شده.</div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۳</b><span>۲۲ تا ۲۸ آذر</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li><b>اسپرینت لینک داخلی:</b> از ۳۰ مقالهٔ پربازدید به صفحهٔ اصلی (انکرهای «ردیاب خودرو» و «ردیاب ماشین») و به لندینگ دزدگیر</li><li>اصلاح لینک‌های داخلی به URLهای ریدایرکتی</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>صفحهٔ قیمت</b>: <code>/shop/</code> با جدول قیمت آذر ۱۴۰۵ و هزینهٔ نصب</li><li><b>به‌روزرسانی</b> «علت آفلاین شدن ردیاب» (۱۸۶ کلیک، جایگاه ۵٫۷) و ادغام مقالات پارکینگ زیرزمینی و دقت GPS در آن</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۳: «ردیابی بدون اینترنت با پیامک» ← صفحهٔ اصلی · انکر «ردیاب ماشین»</li></ul></div>
+  </div><div class="done">پایان هفته: ۳۰ لینک داخلی جدید به صفحات پول‌ساز ساخته شده.</div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۴</b><span>۲۹ آذر تا ۵ دی</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>بررسی ۱۰ URL موبایل «Need improvement» در CWV. اصلاح LCP و CLS فروشگاه.</li><li><b>گزارش ماه اول</b> (بخش ۱۰)</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>به‌روزرسانی</b> «دزدگیر پژو پارس» (۱٬۴۸۹ نمایش، جایگاه ۶٫۳) و پوشش کوئری‌های «دزدگیر فابریک پارس»</li><li><b>ادغام</b> ۶ صفحهٔ شنود در «ردیاب شنوددار» (۸۵۷ نمایش)</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۴: «ردیاب ناوگان» (ادغام دو فایل آماده) ← دستهٔ سنگین · انکر «ردیاب کامیون»</li></ul></div>
+  </div><div class="done">پایان ماه ۱: صفحات ۴۰۴ کمتر از ۱۰. صفحهٔ اصلی و لندینگ دزدگیر ایندکس شده‌اند. ۴ رپورتاژ منتشر و ایندکس شده‌اند.</div></div>
+</section>
+
+<section class="page">
+  <div class="month" style="margin-top:0"><b>ماه دوم · ۶ دی تا ۳ بهمن: خوشه‌سازی</b><span>ساخت خوشهٔ دزدگیر و خوشهٔ نصب و پشتیبانی دور صفحات پول‌ساز</span></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۵</b><span>۶ تا ۱۲ دی</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>جمع‌آوری نظر خریداران (پیامک بعد از نصب) برای Product و Review snippet</li><li>ایندکس و متن کوتاه دسته‌های سواری، موتور و سنگین</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>تغییر هدف</b> <code>car-gps-tracker-guide</code> به «ردیاب خودرو چیست؟»</li><li><b>جدید</b>: «بهترین دزدگیر ماشین ۱۴۰۵؛ ساده، تصویری یا ردیاب‌دار؟» ← لندینگ دزدگیر</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۵: «هزینهٔ واقعی ردیاب در سال اول» ← صفحهٔ قیمت</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۶</b><span>۱۳ تا ۱۹ دی</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>بررسی Query × Page صفحهٔ اصلی و لندینگ. افزودن بخش برای کوئری‌های نزدیک.</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>دستهٔ «ردیاب موتورسیکلت»</b>: متن ۸۰۰ کلمه، M250، نصب و سازگاری</li><li><b>ادغام</b> سنسور ضربه و سنسور چشمی در «سنسورهای دزدگیر خودرو»</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۶: «۵ شگرد سرقت خودرو در زمستان» ← لندینگ دزدگیر · انکر «دزدگیر ماشین»</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۷</b><span>۲۰ تا ۲۶ دی</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>به‌روزرسانی قیمت‌ها در صفحهٔ قیمت و صفحهٔ اصلی (تاریخ دی)</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>به‌روزرسانی</b> «آموزش نصب ردیاب خودرو» (۹۲۷ نمایش، جایگاه ۶٫۶) و ادغام «محل نصب» در آن</li><li><b>به‌روزرسانی</b> «آموزش نصب دزدگیر ماشین» (جایگاه ۲۲٫۷) و ادغام «کد دهی ریموت»</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۷: «ردیاب برای پراید، پژو و سمند» ← صفحهٔ اصلی · برند</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۸</b><span>۲۷ دی تا ۳ بهمن</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li><b>گزارش ماه دوم</b>. اصلاح انکرها اگر تمرکز عین کلمه بالا رفته باشد.</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>به‌روزرسانی</b> «ردیاب سیمکارت خور» (۶۴۷ نمایش، جایگاه ۸٫۱) برای «ماژول جی پی اس سیم کارت خور»</li><li><b>جدید</b>: «دزدگیر سیمکارتی چیست؟» ← لندینگ دزدگیر</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۸: «دزدگیر با ریموت فابریک» ← لندینگ دزدگیر · برند</li></ul></div>
+  </div><div class="done">پایان ماه ۲: خوشهٔ دزدگیر ۶ صفحه دارد که همه به لندینگ لینک می‌دهند. صفحهٔ اصلی در ۲۰ نتیجهٔ اول «ردیاب خودرو» است.</div></div>
+</section>
+
+<section class="page">
+  <div class="month" style="margin-top:0"><b>ماه سوم · ۴ بهمن تا ۸ اسفند: اعتبار و فصل</b><span>محتوای فصلی پیش از نوروز، خوشهٔ سازگاری خودرو و تکمیل دسته‌ها</span></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۹</b><span>۴ تا ۱۰ بهمن</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>بنر و بخش «امنیت خودرو در سفر» در صفحهٔ اصلی برای فصل نوروز</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>جدید</b>: «چک‌لیست امنیت خودرو قبل از سفر نوروزی» ← صفحهٔ اصلی</li><li><b>جدید</b>: «ردیاب مناسب پراید، پژو، سمند و دنا» (صفحهٔ هاب سازگاری)</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۹: «چک‌لیست امنیت خودرو قبل از سفر نوروز» ← صفحهٔ اصلی · انکر «ردیاب خودرو»</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۱۰</b><span>۱۱ تا ۱۷ بهمن</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>بررسی Product snippet و Merchant listing بعد از اصلاح اسکیما</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>به‌روزرسانی</b> «دزدگیر تصویری چیست؟» (کوئری «دزدگیر تصویری»: ۱۲۵ نمایش، جایگاه ۴۰٫۸)</li><li><b>ادغام</b> خوشهٔ سوخت در «پایش سوخت تراکتور و ماشین‌آلات» (بیش از ۴۰۰ نمایش)</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۱۰: «دزدگیر تصویری یا ردیاب‌دار؟» ← لندینگ دزدگیر · انکر «دزدگیر خودرو»</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۱۱</b><span>۱۸ تا ۲۴ بهمن</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li>به‌روزرسانی قیمت‌ها (تاریخ بهمن)</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>جدید</b>: «دزدگیر خودرو با ریموت فابریک» (ردیف ۰۹/۲۶ تقویم)</li><li><b>به‌روزرسانی</b> «اپلیکیشن ردیاب خودرو» (۱٬۶۱۸ نمایش، CTR ۱٫۴٪). هشدار روشن شدن و سرعت به‌عنوان بخش.</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۱۱: «بهترین ردیاب خودرو ۱۴۰۵» ← راهنمای «بهترین»</li></ul></div>
+  </div></div>
+
+  <div class="week"><div class="wh"><b>هفتهٔ ۱۲</b><span>۲۵ بهمن تا ۱ اسفند</span></div><div class="wb">
+    <div class="col"><h5>فنی و ساختار</h5><ul><li><b>گزارش پایانی ۹۰ روزه</b> (هفتهٔ ۲ تا ۸ اسفند) و برنامهٔ فصل بعد</li></ul></div>
+    <div class="col"><h5>محتوا (۲)</h5><ul><li><b>دستهٔ «ردیاب خودرو سنگین و کامیون»</b> (ردیف ۱۰/۲۷ تقویم، به‌جای مقاله)</li><li><b>به‌روزرسانی</b> «خاموش کردن ماشین با ردیاب» و ادغام «قطع‌کن موتور (رله)»</li></ul></div>
+    <div class="col"><h5>رپورتاژ</h5><ul><li>رپورتاژ ۱۲: «پایش سوخت تراکتور با GPS» ← محصول FUEL</li></ul></div>
+  </div><div class="done">پایان ماه ۳: ۲۴ محتوا و ۱۲ رپورتاژ منتشر شده. اهداف بخش ۱۰ اندازه‌گیری و برنامهٔ فصل بعد نوشته شده.</div></div>
+</section>
+
+<!-- ========== KPIs ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۱۰</span>شاخص‌ها، اهداف و روش اندازه‌گیری</h1>
+  <table>
+    <thead><tr><th>شاخص</th><th class="n">امروز (مبنا)</th><th class="n">پایان ماه ۱</th><th class="n">پایان ماه ۲</th><th class="n">پایان ماه ۳</th></tr></thead>
+    <tbody>
+      <tr><td>کلیک ماهانهٔ وبلاگ و صفحات غیربرند</td><td class="n">≈ 270</td><td class="n">380+</td><td class="n">550+</td><td class="n">800+</td></tr>
+      <tr><td>جایگاه «ردیاب خودرو»</td><td class="n">28</td><td class="n">≤ 20</td><td class="n">≤ 15</td><td class="n">≤ 10</td></tr>
+      <tr><td>جایگاه «ردیاب ماشین»</td><td class="n">54</td><td class="n">≤ 30</td><td class="n">≤ 20</td><td class="n">≤ 12</td></tr>
+      <tr><td>جایگاه «دزدگیر ماشین / خودرو»</td><td class="n">55 / —</td><td class="n">ایندکس لندینگ</td><td class="n">≤ 30</td><td class="n">≤ 20</td></tr>
+      <tr><td>صفحات «نزدیک صفحهٔ اول» در ۵ نتیجهٔ اول*</td><td class="n">0 از 8</td><td class="n">2</td><td class="n">4</td><td class="n">6</td></tr>
+      <tr><td>صفحات ایندکس‌شده</td><td class="n">122</td><td class="n">140</td><td class="n">160</td><td class="n">170+</td></tr>
+      <tr><td>صفحات ۴۰۴ در سرچ کنسول</td><td class="n">67</td><td class="n">&lt; 10</td><td class="n">&lt; 5</td><td class="n">&lt; 5</td></tr>
+      <tr><td>دامنه‌های ارجاع‌دهندهٔ موضوعی جدید</td><td class="n">≈ 15 کل</td><td class="n">+4</td><td class="n">+8</td><td class="n">+12</td></tr>
+      <tr><td>نمایش Product snippet (۳ ماه)</td><td class="n">44</td><td class="n">—</td><td class="n">300+</td><td class="n">900+</td></tr>
+    </tbody>
+  </table>
+  <p class="small">* صفحاتی که الان در جایگاه ۵ تا ۱۵ هستند: car-alarm-cost، car-alarm-for-peugeot-pars، reasons-gps-tracker-goes-offline، car-tracking-application-features، mobile-car-door-lock-unlock، best-gps-tracker-for-iranian-cars، audio-gps-tracker-guide و sim-card-gps-tracker-guide. این ۸ صفحه در ۳ ماه روی‌هم حدود ۱۰٬۴۰۰ نمایش داشته‌اند و CTR بیشترشان زیر ۵٪ است. رسیدن آن‌ها به ۳ نتیجهٔ اول به‌تنهایی می‌تواند ماهانه چند صد کلیک غیربرندی اضافه کند.</p>
+
+  <h2>روش اندازه‌گیری هفتگی (۱۵ دقیقه، هر شنبه)</h2>
+  <ol>
+    <li><b>سرچ کنسول ← Performance</b> ← فیلتر Query با Custom (regex) و گزینهٔ <i>Doesn't match regex</i>: <code>نورون|نرون|نورن|noron|neuron</code>. این عدد کلیک غیربرندی هفته است.</li>
+    <li>فیلتر Query = «ردیاب خودرو»، «ردیاب ماشین» و «دزدگیر ماشین» و ثبت جایگاه میانگین ۷ روزه</li>
+    <li>فیلتر Page = صفحهٔ اصلی، لندینگ دزدگیر و صفحهٔ قیمت. ثبت نمایش، CTR و کوئری‌های جدید.</li>
+    <li>Page indexing: تعداد 404 و noindex</li>
+    <li>Links: لینک‌های ورودی جدید از رپورتاژها (ایندکس شدن رپورتاژ را با جست‌وجوی Title در گوگل چک کنید)</li>
+  </ol>
+  <div class="call warn avoid"><h4>چه وقت مسیر را عوض کنیم؟</h4><ul>
+    <li>اگر ۴ هفته بعد از بازسازی، صفحهٔ اصلی برای «ردیاب خودرو» در ۵۰ نتیجهٔ اول هم دیده نشد، Query × Page را چک کنید. ممکن است گوگل صفحهٔ دیگری مثل S350 یا مقاله را انتخاب کرده باشد. لینک‌های داخلی و Title آن صفحه را اصلاح کنید.</li>
+    <li>اگر رپورتاژی بعد از ۲ هفته ایندکس نشد، آن رسانه را از فهرست حذف کنید.</li>
+    <li>اگر کوئری «دزدگیر خودرو» بعد از ۳ هفته روی لندینگ نمایشی نگرفت، لینک از منو و صفحهٔ اصلی را بررسی کنید و درخواست ایندکس دوباره بدهید.</li>
+  </ul></div>
+</section>
+
+<!-- ========== BRIEF ========== -->
+<section class="page">
+  <h1 class="sec"><span class="num">۱۱</span>قالب بریف محتوا و چک‌لیست انتشار</h1>
+  <p class="lead">بیشتر مقالات قبلی «درست ولی عمومی» بودند: تعریف، مزایا و جمع‌بندی، بدون عدد، بدون تجربهٔ واقعی و بدون مسیر خرید. از این به بعد هر محتوا قبل از نوشتن یک بریف یک‌صفحه‌ای دارد.</p>
+  <table>
+    <thead><tr><th style="width:28%">فیلد بریف</th><th>توضیح</th></tr></thead>
+    <tbody>
+      <tr><td>کلمهٔ هدف و ۳ تا ۸ کلمهٔ پشتیبان</td><td>از سرچ کنسول و میزفا. بررسی کنید در نقشهٔ کلمه به صفحه (بخش ۴-۱) صاحب دیگری نداشته باشد.</td></tr>
+      <tr><td>نوع صفحهٔ برنده در گوگل</td><td>۱۰ نتیجهٔ اول را نگاه کنید. اگر بیشتر فروشگاه‌اند، <b>مقاله ننویسید</b>. صفحهٔ پول‌ساز را تقویت کنید.</td></tr>
+      <tr><td>پاسخ ۵۰ کلمه‌ای</td><td>اولین پاراگراف، جواب مستقیم سؤال کاربر. برای Featured snippet و AI Overview.</td></tr>
+      <tr><td>داده یا تجربهٔ اختصاصی نورون</td><td>عدد هزینه، عکس نصب واقعی، اسکرین‌شات اپ، تجربهٔ نصاب یا پشتیبانی. حداقل ۲ مورد در هر مقاله.</td></tr>
+      <tr><td>ساختار H2</td><td>از سؤالات «People also ask» و کوئری‌های سرچ کنسول</td></tr>
+      <tr><td>لینک خروجی داخلی</td><td><b>یک لینک به صفحهٔ صاحب</b> با انکر مشخص در ۲۰۰ کلمهٔ اول، به‌علاوهٔ ۲ تا ۳ لینک به مقالات هم‌خوشه</td></tr>
+      <tr><td>لینک ورودی داخلی</td><td>۳ مقالهٔ قدیمی که باید به این محتوا لینک بدهند</td></tr>
+      <tr><td>CTA</td><td>مدل پیشنهادی، دکمهٔ خرید یا مشاوره، نمایندهٔ شهر</td></tr>
+      <tr><td>Title و Meta</td><td>کلمه در ابتدای Title، با عدد یا سال یا وعده، حدود ۶۰ کاراکتر</td></tr>
+    </tbody>
+  </table>
+
+  <h2>چک‌لیست انتشار</h2>
+  <div class="two">
+    <div class="card avoid"><h4>قبل از انتشار</h4><ul>
+      <li>اسلاگ انگلیسی کوتاه، بدون سال</li>
+      <li>یک H1، تصاویر واقعی و فشرده (WebP) با alt توصیفی</li>
+      <li>نام و بیوگرافی نویسندهٔ واقعی (نه «superboss»)</li>
+      <li>تاریخ به‌روزرسانی قابل مشاهده</li>
+      <li>FAQ فقط با سؤالات واقعی</li>
+      <li>بدون لینک به URL ریدایرکتی یا ۴۰۴</li>
+    </ul></div>
+    <div class="card avoid"><h4>بعد از انتشار</h4><ul>
+      <li>درخواست ایندکس در URL Inspection</li>
+      <li>افزودن لینک از ۳ مقالهٔ قدیمی</li>
+      <li>بعد از ۲۸ روز: بررسی کوئری‌ها و افزودن H2 برای کوئری‌های جدید</li>
+      <li>اگر CTR زیر ۲٪ و جایگاه زیر ۱۰ بود: بازنویسی Title</li>
+      <li>ثبت در شیت تقویم: کلیک و نمایش ۲۸ روزه</li>
+    </ul></div>
+  </div>
+
+  <div class="call brand avoid"><h4>ستون‌هایی که باید به شیت تقویم اضافه شوند</h4>
+    <p>صفحهٔ صاحب (مقصد لینک) · انکر داخلی · نوع اقدام (جدید / به‌روزرسانی / ادغام) · URLهایی که ۳۰۱ می‌شوند · نوع صفحهٔ برنده در گوگل · کلیک و نمایش ۲۸ روزه بعد از انتشار</p>
+  </div>
+
+  <div class="foot-src">منابع: خروجی‌های سرچ کنسول noroncar.ir (Performance سه‌ماهه و شانزده‌ماهه، Page indexing، Links، Core Web Vitals) تا ۷ آذر ۱۴۰۵ · گزارش ممیزی «noron-seo-report» (رقبا، میزفا، بک‌لینک و رسانه‌ها) · ۴ فایل Word رپورتاژ · HTML و اسکرین‌شات صفحهٔ S350 در ۸ آذر ۱۴۰۵ · اسکرین‌شات‌های تقویم محتوایی مهر تا دی. سایت از محیط این تحلیل مستقیماً در دسترس نبود. موارد فنی وابسته به صفحات زنده پیش از اجرا با URL Inspection تأیید شوند.</div>
+</section>
+
+</body>
+</html>
