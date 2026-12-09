@@ -1,0 +1,73 @@
+/* TAC Technical Gallery 2.0.0 – admin (product meta box + settings page) */
+
+/* ------------------------------------------------------------ meta box */
+#tac-tg-admin { --tac-accent: #1e4c8f; --tac-line: #e2e5ea; box-sizing: border-box; padding: 12px 4px; color: #252832; }
+#tac-tg-admin * { box-sizing: border-box; }
+#tac-tg-admin [hidden] { display: none !important; }
+#tac-tg-admin .tac-ta-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+#tac-tg-admin .tac-ta-intro strong { font-size: 14px; }
+#tac-tg-admin .tac-ta-version { font-size: 11px; color: #646970; margin-inline-start: 4px; }
+#tac-tg-admin p { color: #646970; margin: 6px 0; line-height: 1.8; }
+#tac-tg-admin .tac-ta-count { white-space: nowrap; background: #edf2f9; color: var(--tac-accent); padding: 5px 10px; border-radius: 20px; font-size: 12px; }
+#tac-tg-admin .tac-ta-list { display: grid; gap: 9px; }
+#tac-tg-admin .tac-ta-row { display: grid; grid-template-columns: 26px 76px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 10px; border: 1px solid var(--tac-line); border-radius: 10px; background: #fff; }
+#tac-tg-admin .tac-ta-handle { cursor: grab; font-size: 20px; color: #737783; text-align: center; touch-action: none; user-select: none; }
+#tac-tg-admin .tac-ta-handle:active { cursor: grabbing; }
+#tac-tg-admin .tac-ta-thumb { display: grid; place-items: center; width: 76px; height: 68px; overflow: hidden; border: 1px solid #eef0f2; border-radius: 7px; background: #f6f7f8; color: #646970; font-size: 11px; }
+#tac-tg-admin .tac-ta-thumb img { width: 100%; height: 100%; object-fit: contain; }
+#tac-tg-admin .tac-ta-fields { min-width: 0; }
+#tac-tg-admin .tac-ta-fields label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; }
+#tac-tg-admin .tac-ta-fields input { width: 100%; max-width: none; min-height: 34px; border-color: #d9dce2; border-radius: 6px; }
+#tac-tg-admin .tac-ta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+#tac-tg-admin .tac-ta-actions .button { min-height: 30px; line-height: 28px; border-color: #d9dce2; border-radius: 6px; background: #fff; color: var(--tac-accent); }
+#tac-tg-admin .tac-ta-actions .tac-ta-remove { color: #b32d2e; }
+#tac-tg-admin .tac-ta-actions button:disabled { opacity: .4; }
+#tac-tg-admin .tac-ta-add { display: block; width: 100%; margin-top: 12px; padding: 9px; border: 1px dashed #a3b2c9; border-radius: 9px; background: #f7f9fc; color: var(--tac-accent); font-weight: 600; line-height: 1.8; }
+#tac-tg-admin .tac-ta-add:hover { background: #ecf1f8; }
+#tac-tg-admin .tac-ta-note { margin-top: 10px; font-size: 12px; }
+#tac-tg-admin .tac-ta-empty { padding: 16px; border-radius: 8px; background: #f7f8fa; color: #646970; text-align: center; }
+#tac-tg-admin .tac-ta-placeholder { min-height: 90px; border: 1px dashed #a3b2c9; border-radius: 10px; background: #f1f5fa; }
+#tac-tg-admin .ui-sortable-helper { box-shadow: 0 8px 22px rgba(0, 0, 0, .13); }
+
+@media (max-width: 782px) {
+	#tac-tg-admin .tac-ta-row { grid-template-columns: 20px 60px minmax(0, 1fr); gap: 8px; }
+	#tac-tg-admin .tac-ta-thumb { width: 60px; height: 60px; }
+	#tac-tg-admin .tac-ta-actions { grid-column: 2 / -1; }
+	#tac-tg-admin .tac-ta-intro { flex-wrap: wrap; }
+}
+
+/* -------------------------------------------------------- settings page */
+.tac-tg-settings-wrap { max-width: 1120px; }
+.tac-tg-settings-wrap h1 small { font-size: 13px; color: #646970; }
+.tac-tg-settings-wrap .tac-tg-settings-lead { margin: 8px 0 22px; color: #646970; line-height: 1.9; }
+.tac-tg-settings-layout { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, .9fr); gap: 22px; align-items: start; }
+.tac-tg-settings-fields,
+.tac-tg-settings-preview-panel { padding: 22px; border: 1px solid #dcdcde; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .025); }
+.tac-tg-setting-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid #f0f0f1; }
+.tac-tg-setting-row:first-child { padding-top: 0; }
+.tac-tg-setting-row > label,
+.tac-tg-setting-row .tac-tg-setting-label { font-weight: 600; }
+.tac-tg-setting-row .wp-picker-container { justify-self: start; }
+.tac-tg-setting-row > p { grid-column: 1 / -1; margin: 0; color: #646970; line-height: 1.8; }
+.tac-tg-presets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.tac-tg-preset { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border: 1px solid #d9dce2; border-radius: 20px; background: #fff; color: #1d2327; font: inherit; font-size: 12px; cursor: pointer; }
+.tac-tg-preset:hover { border-color: #8c8f94; }
+.tac-tg-preset:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.tac-tg-preset[aria-pressed="true"] { border-color: var(--swatch); box-shadow: 0 0 0 1px var(--swatch); font-weight: 600; }
+.tac-tg-preset-dot { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(0, 0, 0, .15)), var(--swatch); box-shadow: inset 0 0 0 1.5px #cfd4d9, 0 1px 1px rgba(0, 0, 0, .25); }
+.tac-tg-toggle { display: inline-flex; align-items: center; gap: 6px; }
+.tac-tg-settings-preview-panel h2 { margin: 0 0 6px; }
+.tac-tg-settings-preview-panel > p { margin: 0 0 18px; color: #646970; line-height: 1.8; }
+.tac-tg-settings-preview { display: grid; place-items: center; min-height: 380px; padding: 36px 24px 44px; border-radius: 12px; overflow: hidden; background-color: #e6e2db; background-image: radial-gradient(ellipse 70% 55% at 50% 30%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 70%), radial-gradient(ellipse 120% 90% at 50% 120%, rgba(0, 0, 0, .14), rgba(0, 0, 0, 0) 60%); }
+.tac-tg-settings-preview .tac-tg { width: min(340px, 100%); margin: 0; }
+.tac-tg-settings-preview .tac-tg-card--demo { cursor: default; }
+.tac-tg-photo--demo { display: flex !important; align-items: center; justify-content: center; color: #c7ccd2; font-size: 15px; font-weight: 700; }
+
+@media (max-width: 900px) {
+	.tac-tg-settings-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+	.tac-tg-settings-fields,
+	.tac-tg-settings-preview-panel { padding: 15px; }
+}

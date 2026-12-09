@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="64" viewBox="0 0 20 64">
+<defs>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#aab1b8"/><stop offset="1" stop-color="#585f66"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f45"/><stop offset=".2" stop-color="#8b929a"/><stop offset=".42" stop-color="#f7f9fa"/><stop offset=".62" stop-color="#b6bdc4"/><stop offset=".86" stop-color="#535960"/><stop offset="1" stop-color="#2c3035"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e10" stop-opacity=".95"/><stop offset=".32" stop-color="#0c0e10" stop-opacity="0"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset=".68" stop-color="#0c0e10" stop-opacity="0"/><stop offset="1" stop-color="#0c0e10" stop-opacity=".95"/></linearGradient>
+</defs>
+<g fill="none">
+<g transform="translate(10 19.5)"><rect x="-4.5" y="-8" width="9" height="16" rx="4.5" stroke="#2b2f34" stroke-width="2.7"/><rect x="-4.5" y="-8" width="9" height="16" rx="4.5" stroke="url(#r)" stroke-width="1.8"/><rect x="-4.85" y="-8.35" width="9" height="16" rx="4.5" stroke="url(#h)" stroke-width=".6"/></g>
+<g transform="translate(10 42.5)"><rect x="-4.5" y="-8" width="9" height="16" rx="4.5" stroke="#2b2f34" stroke-width="2.7"/><rect x="-4.5" y="-8" width="9" height="16" rx="4.5" stroke="url(#r)" stroke-width="1.8"/><rect x="-4.85" y="-8.35" width="9" height="16" rx="4.5" stroke="url(#h)" stroke-width=".6"/></g>
+</g>
+<g fill="#000" opacity=".4"><ellipse cx="10.7" cy="13.5" rx="2.4" ry="1.4"/><ellipse cx="10.7" cy="27.1" rx="2.4" ry="1.4"/><ellipse cx="10.7" cy="36.5" rx="2.4" ry="1.4"/><ellipse cx="10.7" cy="50.1" rx="2.4" ry="1.4"/></g>
+<g fill="url(#e)" stroke="#24282c" stroke-width=".4"><rect x="8.5" y="0" width="3" height="16" rx="1.5"/></g>
+<rect x="8.5" y="0" width="3" height="16" rx="1.5" fill="url(#t)"/>
+<g fill="url(#e)" stroke="#24282c" stroke-width=".4"><rect x="8.5" y="23" width="3" height="16" rx="1.5"/><rect x="8.5" y="46" width="3" height="16" rx="1.5"/></g>
+<rect x="8.5" y="46" width="3" height="16" rx="1.5" fill="url(#b)"/>
+</svg>

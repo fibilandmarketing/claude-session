@@ -1,0 +1,621 @@
+/*!
+ * TAC Technical Gallery 2.0.0 – hanging sign cards (skeuomorphic) + lightbox.
+ * Geometry follows the 340px design: photo 4:3, chains 60px in from each edge,
+ * plate 30px below the photo, 20px narrower than the photo on each side.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+.tac-tg,
+.tac-tg-lb {
+	--tac-tg-plate: #1e4c8f;
+	--tac-tg-text: #fbf7ec;
+	--tac-tg-photo-bg: #2a2f35;
+	--tac-tg-plate-h: 64px;
+	--tac-tg-gap: 30px; /* photo bottom -> plate top */
+}
+
+.tac-tg {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 24px 0;
+	font-family: inherit;
+}
+
+.tac-tg *,
+.tac-tg *::before,
+.tac-tg *::after,
+.tac-tg-lb *,
+.tac-tg-lb *::before,
+.tac-tg-lb *::after {
+	box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------- grid */
+.tac-tg .tac-tg-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--tac-tg-cols, 3), minmax(0, 400px));
+	justify-content: center;
+	align-items: start; /* buttons centre their content vertically; keep photos top-aligned */
+	gap: 44px 28px;
+	padding-bottom: 10px;
+}
+
+@media (max-width: 1024px) {
+	.tac-tg .tac-tg-grid {
+		grid-template-columns: repeat(var(--tac-tg-cols-md, 2), minmax(0, 400px));
+		gap: 40px 20px;
+	}
+}
+
+@media (max-width: 560px) {
+	.tac-tg {
+		margin: 16px 0;
+	}
+	.tac-tg .tac-tg-grid {
+		grid-template-columns: minmax(0, 420px);
+		gap: 36px;
+	}
+}
+
+/* ---------------------------------------------------- card (the hit target) */
+/* The button only receives clicks. Themes must not paint anything on it. */
+.tac-tg .tac-tg-card,
+.tac-tg button.tac-tg-card,
+.tac-tg button.tac-tg-card:hover,
+.tac-tg button.tac-tg-card:focus,
+.tac-tg button.tac-tg-card:active,
+.tac-tg button.tac-tg-card:focus-visible {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	position: relative;
+	display: block;
+	width: 100%;
+	min-width: 0;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: inherit !important;
+	font: inherit;
+	line-height: normal;
+	letter-spacing: normal;
+	text-align: center;
+	text-transform: none;
+	text-decoration: none;
+	transform: none;
+	filter: none;
+	outline: none;
+	cursor: zoom-in;
+	overflow: visible !important;
+}
+
+.tac-tg button.tac-tg-card::before,
+.tac-tg button.tac-tg-card::after {
+	content: none !important;
+	display: none !important;
+}
+
+.tac-tg .tac-tg-sign {
+	--tac-tg-cx: max(17.647%, 44px); /* chain centre, from each side */
+	position: relative;
+	display: block;
+	width: 100%;
+	container-type: inline-size;
+}
+
+/* ------------------------------------------------------------------- photo */
+.tac-tg .tac-tg-photo {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	background: var(--tac-tg-photo-bg);
+	box-shadow: 0 26px 30px -16px rgba(0, 0, 0, .5), 6px 12px 18px rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .25);
+	overflow: hidden;
+}
+
+.tac-tg .tac-tg-photo img.tac-tg-image {
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	object-fit: cover;
+	object-position: center;
+	transition: filter .25s ease;
+}
+
+.tac-tg .tac-tg-photo .tac-tg-grommet {
+	bottom: 8px;
+	z-index: 1;
+}
+
+.tac-tg .tac-tg-photo .tac-tg-grommet--l,
+.tac-tg-lb .tac-tg-lb-photo .tac-tg-grommet--l {
+	left: calc(var(--tac-tg-cx) - 6px);
+}
+
+.tac-tg .tac-tg-photo .tac-tg-grommet--r,
+.tac-tg-lb .tac-tg-lb-photo .tac-tg-grommet--r {
+	right: calc(var(--tac-tg-cx) - 6px);
+}
+
+/* ------------------------------------------------- hardware (shared parts) */
+.tac-tg-grommet {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 50% 50%, #0f1113 0 2.7px, #3b4046 3.1px, #f2f4f6 4px, #b9c0c7 4.9px, #7c838b 5.6px, #5d636a 6px);
+	box-shadow: 0 1px 1.5px rgba(0, 0, 0, .5), 0 -1px 0 rgba(255, 255, 255, .35);
+	pointer-events: none;
+}
+
+.tac-tg-screw {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #fff 0%, #d4d9de 35%, #8b939b 80%, #626970 100%);
+	box-shadow: 0 1px 1.5px rgba(0, 0, 0, .5), inset 0 -1px 1px rgba(0, 0, 0, .25);
+	transform: rotate(28deg);
+	pointer-events: none;
+}
+
+.tac-tg-screw::before,
+.tac-tg-screw::after {
+	content: "";
+	position: absolute;
+	background: rgba(38, 42, 47, .8);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+	border-radius: 1px;
+}
+
+.tac-tg-screw::before {
+	left: 2.5px;
+	right: 2.5px;
+	top: 5px;
+	height: 2px;
+}
+
+.tac-tg-screw::after {
+	top: 2.5px;
+	bottom: 2.5px;
+	left: 5px;
+	width: 2px;
+}
+
+/* ------------------------------------------------------- hanging plate */
+.tac-tg-hang {
+	position: relative;
+	display: block;
+	padding-top: var(--tac-tg-gap);
+	transform-origin: 50% -14px; /* the photo grommets */
+}
+
+.tac-tg-chain {
+	position: absolute;
+	top: -15px;
+	width: 20px;
+	height: 64px;
+	background: url("../img/chain.svg") no-repeat 0 0 / 20px 64px;
+	filter: drop-shadow(2px 5px 2px rgba(0, 0, 0, .28));
+	pointer-events: none;
+}
+
+.tac-tg-chain--l {
+	left: calc(var(--tac-tg-cx) - 10px);
+}
+
+.tac-tg-chain--r {
+	right: calc(var(--tac-tg-cx) - 10px);
+}
+
+.tac-tg-plate {
+	position: relative;
+	display: block;
+	height: var(--tac-tg-plate-h);
+	margin: 0 calc(var(--tac-tg-cx) - 40px);
+	padding: 2px;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #eef0f2 0%, #a9b0b7 100%);
+	box-shadow: 0 16px 18px -10px rgba(0, 0, 0, .45), 4px 7px 10px rgba(0, 0, 0, .14), 0 1px 1px rgba(0, 0, 0, .3);
+}
+
+.tac-tg-plate-face {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	padding: 0 50px;
+	border-radius: 8px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .05) 42%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .16) 100%), var(--tac-tg-plate);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3), inset 0 -1px 0 rgba(255, 255, 255, .18);
+}
+
+/* thin enamel inner frame in the text colour */
+.tac-tg-plate-face::before {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border: 1.5px solid var(--tac-tg-text);
+	border-radius: 5px;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, .22);
+	opacity: .85;
+	pointer-events: none;
+}
+
+.tac-tg-plate-label {
+	position: relative;
+	display: block;
+	max-width: 100%;
+	margin: 0;
+	font-family: inherit;
+	font-weight: 800;
+	font-size: 18px;
+	font-size: clamp(14px, 6.2cqi, 21px);
+	line-height: 1.3;
+	color: var(--tac-tg-text) !important;
+	text-shadow: 0 1px 0 rgba(0, 0, 0, .28);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tac-tg-plate .tac-tg-grommet {
+	top: 10px;
+}
+
+.tac-tg-plate .tac-tg-screw {
+	bottom: 10px;
+}
+
+.tac-tg-plate .tac-tg-grommet--l,
+.tac-tg-plate .tac-tg-screw--l {
+	left: 34px;
+}
+
+.tac-tg-plate .tac-tg-grommet--r,
+.tac-tg-plate .tac-tg-screw--r {
+	right: 34px;
+}
+
+/* Narrow cards (tablet 2-up / 4-up desktop): slightly smaller plate. */
+@container (max-width: 300px) {
+	.tac-tg-hang {
+		--tac-tg-plate-h: 56px;
+	}
+	.tac-tg-plate-face {
+		padding: 0 46px;
+	}
+	.tac-tg-plate .tac-tg-grommet {
+		top: 8px;
+	}
+	.tac-tg-plate .tac-tg-screw {
+		bottom: 8px;
+	}
+}
+
+/* ------------------------------------------------------ interaction */
+@keyframes tac-tg-sway {
+	0% { transform: rotate(0); }
+	20% { transform: rotate(-3deg); }
+	44% { transform: rotate(2.2deg); }
+	68% { transform: rotate(-1.1deg); }
+	86% { transform: rotate(.4deg); }
+	100% { transform: rotate(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.tac-tg button.tac-tg-card:hover img.tac-tg-image {
+		filter: brightness(1.06);
+	}
+	.tac-tg--sway .tac-tg-card:hover .tac-tg-hang {
+		animation: tac-tg-sway 2.6s ease-in-out;
+	}
+}
+
+.tac-tg button.tac-tg-card:focus-visible .tac-tg-photo {
+	outline: 3px solid var(--tac-tg-plate);
+	outline-offset: 4px;
+}
+
+/* ============================================================== lightbox */
+html.tac-tg-locked,
+html.tac-tg-locked body {
+	overflow: hidden !important;
+}
+
+.tac-tg-lb {
+	box-sizing: border-box;
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 16px;
+	border: 0;
+	background: transparent;
+	color: #eef0f2;
+	font: inherit;
+	overflow: auto;
+	z-index: 2147483000;
+}
+
+.tac-tg-lb:not([open]) {
+	display: none !important;
+}
+
+.tac-tg-lb[open] {
+	display: flex; /* the panel centres itself with margin:auto, which never clips when content is taller */
+}
+
+.tac-tg-lb::backdrop {
+	background: radial-gradient(ellipse 80% 70% at 50% 35%, rgba(48, 52, 58, .88), rgba(12, 13, 16, .95));
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+.tac-tg-lb.tac-tg-lb--fallback {
+	background: radial-gradient(ellipse 80% 70% at 50% 35%, rgba(48, 52, 58, .93), rgba(12, 13, 16, .97));
+}
+
+.tac-tg-lb .tac-tg-lb-panel {
+	direction: rtl;
+	display: grid;
+	grid-template-columns: 56px minmax(0, auto) 56px;
+	align-items: center;
+	justify-content: center;
+	gap: 16px 22px;
+	max-width: 100%;
+	margin: auto;
+}
+
+.tac-tg-lb .tac-tg-lb-top {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.tac-tg-lb .tac-tg-lb-counter {
+	direction: ltr;
+	padding: 6px 12px;
+	border: 1px solid rgba(255, 255, 255, .16);
+	border-radius: 6px;
+	background: linear-gradient(180deg, #3a3f45, #23272b);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 5px rgba(0, 0, 0, .45);
+	color: #eef0f2;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.tac-tg-lb .tac-tg-lb-sign {
+	--tac-tg-cx: max(17.647%, 44px);
+	grid-column: 2;
+	grid-row: 2;
+	display: flex;
+	flex-direction: column;
+	width: max-content;
+	min-width: min(300px, 100%);
+	max-width: 100%;
+	margin: 0;
+	padding: 0 0 8px;
+}
+
+.tac-tg-lb .tac-tg-lb-photo {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 160px;
+	background: var(--tac-tg-photo-bg);
+	box-shadow: 0 30px 40px -18px rgba(0, 0, 0, .7), 0 2px 4px rgba(0, 0, 0, .4);
+	touch-action: pan-y pinch-zoom;
+}
+
+.tac-tg-lb .tac-tg-lb-photo .tac-tg-grommet {
+	bottom: 8px;
+}
+
+.tac-tg-lb img.tac-tg-lb-img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: min(1100px, calc(100vw - 200px));
+	max-height: calc(100vh - 270px);
+	max-height: calc(100dvh - 270px);
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.tac-tg-lb .tac-tg-lb-status {
+	padding: 24px;
+	color: #c7ccd2;
+	font-size: 14px;
+	text-align: center;
+}
+
+.tac-tg-lb .tac-tg-plate {
+	height: auto;
+	min-height: var(--tac-tg-plate-h);
+}
+
+.tac-tg-lb .tac-tg-plate-face {
+	min-height: calc(var(--tac-tg-plate-h) - 4px);
+	padding: 12px 52px;
+}
+
+.tac-tg-lb .tac-tg-plate-label {
+	font-size: 20px;
+	white-space: normal;
+	overflow: visible;
+	overflow-wrap: anywhere;
+	text-align: center;
+}
+
+.tac-tg-lb .tac-tg-hang.tac-tg-swing-once {
+	animation: tac-tg-sway 2.6s ease-in-out;
+}
+
+.tac-tg-lb [hidden] {
+	display: none !important;
+}
+
+/* metal knobs */
+.tac-tg-lb button.tac-tg-lb-btn {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: radial-gradient(circle at 35% 30%, #fff 0%, #d4d9de 35%, #8b939b 80%, #626970 100%) !important;
+	box-shadow: 0 0 0 3px rgba(18, 20, 24, .55), 0 4px 8px rgba(0, 0, 0, .5), inset 0 -2px 2px rgba(0, 0, 0, .25), inset 0 1px 1px rgba(255, 255, 255, .8) !important;
+	color: #2a2e33 !important;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+	transition: filter .15s ease, transform .15s ease;
+}
+
+.tac-tg-lb button.tac-tg-lb-btn::before,
+.tac-tg-lb button.tac-tg-lb-btn::after {
+	content: none !important;
+	display: none !important;
+}
+
+.tac-tg-lb button.tac-tg-lb-btn svg {
+	display: block;
+	width: 22px;
+	height: 22px;
+	filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6));
+}
+
+.tac-tg-lb button.tac-tg-lb-btn:hover {
+	filter: brightness(1.08);
+}
+
+.tac-tg-lb button.tac-tg-lb-btn:active {
+	transform: translateY(1px);
+}
+
+.tac-tg-lb button.tac-tg-lb-btn:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+
+.tac-tg-lb button.tac-tg-lb-close {
+	width: 42px;
+	height: 42px;
+}
+
+.tac-tg-lb button.tac-tg-lb-close svg {
+	width: 18px;
+	height: 18px;
+}
+
+.tac-tg-lb .tac-tg-lb-prev {
+	grid-column: 1;
+	grid-row: 2;
+	justify-self: center;
+}
+
+.tac-tg-lb .tac-tg-lb-next {
+	grid-column: 3;
+	grid-row: 2;
+	justify-self: center;
+}
+
+.tac-tg-lb .tac-tg-lb-hint {
+	grid-column: 1 / -1;
+	grid-row: 3;
+	margin: 0;
+	color: #b9bec4;
+	font-size: 12px;
+	text-align: center;
+}
+
+.tac-tg-lb .tac-tg-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.tac-tg-lb {
+		padding: 10px;
+	}
+	.tac-tg-lb .tac-tg-lb-panel {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 14px 16px;
+		width: 100%;
+	}
+	.tac-tg-lb .tac-tg-lb-sign {
+		grid-column: 1 / -1;
+		justify-self: center;
+	}
+	.tac-tg-lb .tac-tg-lb-prev {
+		grid-column: 1;
+		grid-row: 3;
+		justify-self: end;
+	}
+	.tac-tg-lb .tac-tg-lb-next {
+		grid-column: 2;
+		grid-row: 3;
+		justify-self: start;
+	}
+	.tac-tg-lb .tac-tg-lb-hint {
+		grid-row: 4;
+	}
+	.tac-tg-lb img.tac-tg-lb-img {
+		max-width: calc(100vw - 20px);
+		max-height: calc(100vh - 300px);
+		max-height: calc(100dvh - 300px);
+	}
+	.tac-tg-lb .tac-tg-plate-label {
+		font-size: 17px;
+	}
+	.tac-tg-lb button.tac-tg-lb-btn {
+		width: 46px;
+		height: 46px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tac-tg *,
+	.tac-tg-lb * {
+		animation: none !important;
+		transition: none !important;
+	}
+}
